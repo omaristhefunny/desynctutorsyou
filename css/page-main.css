@@ -319,3 +319,11 @@ html.theme-vice .hero-tagline-caret { background: #ffd36b; }
 }
 html.theme-vice body .home-quick-btn:hover .home-quick-ic { background: var(--accent); border-color: transparent; }
 html body .hero-wordmark { filter: none !important; }
+.hero-tagline { display: none; }
+.home-quick-label {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.home-quick-btn { position: relative; gap: 0; }
+.home-quick-sep { margin-top: 0; }
+.home-quick { align-items: center; }
