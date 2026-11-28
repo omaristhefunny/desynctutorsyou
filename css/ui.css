@@ -1,3 +1,7 @@
+@font-face { font-family: "OpenRunde"; src: url("../fonts/open-runde/OpenRunde-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "OpenRunde"; src: url("../fonts/open-runde/OpenRunde-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "OpenRunde"; src: url("../fonts/open-runde/OpenRunde-Semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "OpenRunde"; src: url("../fonts/open-runde/OpenRunde-Bold.woff2") format("woff2"); font-weight: 700 900; font-style: normal; font-display: swap; }
 :root {
   --acc-h: 0;
   --acc-s: 0%;
@@ -42,7 +46,7 @@
   --rail-open: 240px;
   --gap: 16px;
 
-  --font: "Urbanist", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font: "OpenRunde", -apple-system, BlinkMacSystemFont, sans-serif;
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 

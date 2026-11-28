@@ -1,6 +1,10 @@
+@font-face { font-family: "OpenRunde"; src: url("../fonts/open-runde/OpenRunde-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "OpenRunde"; src: url("../fonts/open-runde/OpenRunde-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "OpenRunde"; src: url("../fonts/open-runde/OpenRunde-Semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "OpenRunde"; src: url("../fonts/open-runde/OpenRunde-Bold.woff2") format("woff2"); font-weight: 700 900; font-style: normal; font-display: swap; }
     html, body { margin: 0; height: 100%; overflow: hidden; }
     html { background: #000000; }
-    body { background: transparent; font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: transparent; font-family: "OpenRunde", -apple-system, BlinkMacSystemFont, sans-serif; }
     #particles-js { position: fixed; inset: 0; z-index: -1; }
     #particles { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
     #education-frame {

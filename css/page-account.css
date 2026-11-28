@@ -1,6 +1,6 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: "OpenRunde", -apple-system, BlinkMacSystemFont, sans-serif;
       background: transparent;
       color: #fff;
       min-height: 100vh;
@@ -658,7 +658,7 @@ body.rail-open .not-logged-in { left: var(--rail-open); }
 .acct-id:focus-visible { outline: 2px solid var(--accent-line); outline-offset: 2px; border-radius: 4px; }
 
 .acct-nav { display: flex; flex-direction: column; gap: 2px; }
-.acct-nav a, .acct-side-btn { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; border: 0; border-radius: 8px; background: none; font: 500 14px var(--font, Urbanist, sans-serif); color: var(--text-dim); text-decoration: none; cursor: pointer; text-align: left; transition: background-color .15s ease, color .15s ease; }
+.acct-nav a, .acct-side-btn { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; border: 0; border-radius: 8px; background: none; font: 500 14px var(--font, OpenRunde, sans-serif); color: var(--text-dim); text-decoration: none; cursor: pointer; text-align: left; transition: background-color .15s ease, color .15s ease; }
 .acct-nav a svg, .acct-side-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
 .acct-nav a:hover, .acct-side-btn:hover { color: var(--text, #fff); background: rgba(255, 255, 255, .05); }
 .acct-nav a.active, .acct-side-btn.active { color: var(--text, #fff); background: var(--accent-soft, rgba(255, 255, 255, .08)); }
@@ -687,7 +687,7 @@ body.rail-open .not-logged-in { left: var(--rail-open); }
 .acct-sub { font-size: 13px; color: var(--text-dim); margin-top: 3px; line-height: 1.45; }
 .acct-code { font: 600 13.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text, #fff); padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255, 255, 255, .03); }
 
-.acct-main .ol-btn, .acct-main .sync-btn { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; height: 36px; padding: 0 14px; border-radius: var(--radius-sm, 8px); font: 600 13.5px var(--font, Urbanist, sans-serif); color: var(--text, #fff); background: var(--surface, rgba(255,255,255,.04)); border: 1px solid var(--line-strong, rgba(255,255,255,.18)); text-decoration: none; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
+.acct-main .ol-btn, .acct-main .sync-btn { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; height: 36px; padding: 0 14px; border-radius: var(--radius-sm, 8px); font: 600 13.5px var(--font, OpenRunde, sans-serif); color: var(--text, #fff); background: var(--surface, rgba(255,255,255,.04)); border: 1px solid var(--line-strong, rgba(255,255,255,.18)); text-decoration: none; cursor: pointer; transition: background-color .15s ease, border-color .15s ease; }
 .acct-main .ol-btn:hover, .acct-main .sync-btn:hover { background: var(--surface-hover, rgba(255,255,255,.08)); }
 .acct-main .ol-btn-primary, .acct-main .sync-btn { background: var(--accent); color: var(--acc-ink, #000); border-color: transparent; }
 .acct-main .ol-btn-primary:hover, .acct-main .sync-btn:hover { background: var(--accent); filter: brightness(1.08); }

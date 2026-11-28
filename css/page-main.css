@@ -164,7 +164,7 @@
    the fill only paints inside the box, and tight letter-spacing pushes the
    glyphs past it. */
 .hero-wordmark {
-  font-family: "Lexend", "Urbanist", system-ui, sans-serif;
+  font-family: "Lexend", "OpenRunde", system-ui, sans-serif;
   font-weight: 800;
   letter-spacing: -0.04em;
   padding: 0 0.09em 0.08em;
@@ -219,7 +219,7 @@ html.theme-xmas .hero-wordmark::before {
 
 .hero-tagline {
   margin: -2px 0 6px; min-height: 1.5em; max-width: min(92vw, 640px);
-  font-family: "Urbanist", system-ui, sans-serif; font-size: clamp(15px, 1.6vw, 18px); font-weight: 500;
+  font-family: "OpenRunde", system-ui, sans-serif; font-size: clamp(15px, 1.6vw, 18px); font-weight: 500;
   color: var(--text-dim, rgba(255, 255, 255, 0.68)); text-align: center; letter-spacing: 0.005em;
 }
 .hero-tagline-caret {
@@ -241,7 +241,7 @@ button.home-quick-btn { appearance: none; background: none; border: 0; padding: 
   box-shadow: 0 8px 22px color-mix(in srgb, var(--brand) 20%, transparent);
 }
 .home-app-add .home-quick-ic { border-style: dashed; border-color: rgba(255, 255, 255, 0.16); background: transparent; }
-.home-app-letter { font: 700 17px/1 "Lexend", "Urbanist", system-ui, sans-serif; text-transform: uppercase; }
+.home-app-letter { font: 700 17px/1 "Lexend", "OpenRunde", system-ui, sans-serif; text-transform: uppercase; }
 .home-custom { position: relative; }
 .home-custom-x {
   position: absolute; top: -4px; right: calc(50% - 30px); width: 18px; height: 18px; display: grid; place-items: center;
@@ -256,7 +256,7 @@ button.home-quick-btn { appearance: none; background: none; border: 0; padding: 
 #homeAppModal.in { opacity: 1; }
 .ham-card { width: min(400px, 100%); box-sizing: border-box; padding: 24px; background: var(--surface, rgba(14, 16, 22, 0.66));
   border: 1px solid var(--line, rgba(255, 255, 255, 0.11)); border-radius: var(--radius, 0); box-shadow: var(--shadow);
-  backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); color: var(--text, #fff); font-family: var(--font, Urbanist, sans-serif); }
+  backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); color: var(--text, #fff); font-family: var(--font, OpenRunde, sans-serif); }
 .ham-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .ham-head h2 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
 .ham-x { flex-shrink: 0; width: 30px; height: 30px; border: 1px solid var(--line, rgba(255, 255, 255, 0.11)); border-radius: var(--radius-sm, 0);
@@ -264,11 +264,11 @@ button.home-quick-btn { appearance: none; background: none; border: 0; padding: 
 .ham-x:hover { color: var(--text, #fff); background: var(--surface-hover, rgba(255, 255, 255, 0.085)); }
 .ham-card label { display: block; margin: 16px 0 6px; font-size: 12.5px; font-weight: 600; color: var(--text-dim, rgba(255, 255, 255, 0.62)); }
 .ham-card input { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--line, rgba(255, 255, 255, 0.11));
-  border-radius: var(--radius-sm, 0); background: rgba(255, 255, 255, 0.04); color: var(--text, #fff); font: 500 14px var(--font, Urbanist, sans-serif); outline: none; }
+  border-radius: var(--radius-sm, 0); background: rgba(255, 255, 255, 0.04); color: var(--text, #fff); font: 500 14px var(--font, OpenRunde, sans-serif); outline: none; }
 .ham-card input:focus { border-color: rgba(255, 255, 255, 0.28); }
 .ham-err { min-height: 18px; margin-top: 10px; font-size: 12.5px; color: #ff8a8a; }
 .ham-save { margin-top: 4px; padding: 9px 16px; border: 1px solid var(--line, rgba(255, 255, 255, 0.11)); border-radius: var(--radius-sm, 0);
-  background: var(--surface-hover, rgba(255, 255, 255, 0.085)); color: var(--text, #fff); font: 600 13.5px var(--font, Urbanist, sans-serif); cursor: pointer; }
+  background: var(--surface-hover, rgba(255, 255, 255, 0.085)); color: var(--text, #fff); font: 600 13.5px var(--font, OpenRunde, sans-serif); cursor: pointer; }
 .ham-save:hover { background: rgba(255, 255, 255, 0.14); }
 
 .home-inner { width: min(580px, 100%); gap: 16px; }

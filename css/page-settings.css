@@ -241,7 +241,7 @@ html[data-shape="pill"] .shape-option { border-radius: var(--radius); }
 
 html .ol-box .hex-input.is-vice {
   width: 150px;
-  font-family: var(--font, Urbanist, sans-serif);
+  font-family: var(--font, OpenRunde, sans-serif);
   font-weight: 800;
   font-size: 16px;
   letter-spacing: 0.01em;

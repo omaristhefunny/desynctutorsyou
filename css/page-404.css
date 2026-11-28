@@ -2,7 +2,7 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "OpenRunde", -apple-system, BlinkMacSystemFont, sans-serif;
   background: var(--bg, #000);
   color: var(--text, #fff);
   min-height: 100vh;
@@ -72,7 +72,7 @@ body {
   display: flex;
   gap: .04em;
   margin: 18px 0 6px;
-  font-family: 'Lexend', 'Urbanist', sans-serif;
+  font-family: 'Lexend', "OpenRunde", sans-serif;
   font-weight: 700;
   font-size: clamp(96px, 22vw, 188px);
   line-height: 1;
@@ -100,7 +100,7 @@ body {
 }
 
 .nf-title {
-  font-family: 'Lexend', 'Urbanist', sans-serif;
+  font-family: 'Lexend', "OpenRunde", sans-serif;
   font-size: clamp(22px, 4vw, 30px);
   font-weight: 600;
   letter-spacing: -.01em;
