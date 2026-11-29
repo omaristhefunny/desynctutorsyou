@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="s3-shim.js?v=522ec00a3c"></script>
+  <script src="s3-shim.js?v=32cc2f3c02"></script>
   <meta charset="UTF-8">
   <script src="j/58839beb4e.js"></script>
   <script src="j/fa8314e014.js"></script>
@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/page-account.css?v=23">
+  <link rel="stylesheet" href="css/page-account.css?v=30">
   <link rel="stylesheet" href="css/ui.css?v=61">
 </head>
 <body>
@@ -51,7 +51,6 @@
                 <h1>Profile</h1>
                 <p>Your name in chat and your account details.</p>
               </div>
-              <div id="membershipBadge"></div>
             </header>
             <div class="acct-card">
               <div class="acct-row acct-row-wrap">
@@ -65,13 +64,77 @@
                 </div>
               </div>
               <div class="sync-msg acct-msg" id="displayNameMsg"></div>
+            </div>
+
+            <h2 class="acct-h pe-title">Chat profile</h2>
+            <div class="acct-card pe-card" id="profileEditor">
+              <div class="pe-fields">
+                <div class="pe-field">
+                  <div class="acct-row-text">
+                    <div class="acct-label">Avatar</div>
+                    <div class="acct-sub">PNG, JPG or WEBP up to 2 MB. Animated GIFs need Plus or Premium.</div>
+                  </div>
+                  <div class="pe-btns">
+                    <button class="ol-btn ol-btn-primary" type="button" data-pick="avatar">Upload avatar</button>
+                    <button class="ol-btn" type="button" data-remove="avatar">Remove</button>
+                  </div>
+                </div>
+                <div class="pe-field">
+                  <div class="acct-row-text">
+                    <div class="acct-label">Banner</div>
+                    <div class="acct-sub">Shows at the top of your profile card. Up to 3 MB, wide pictures look best.</div>
+                  </div>
+                  <div class="pe-btns">
+                    <button class="ol-btn ol-btn-primary" type="button" data-pick="banner">Upload banner</button>
+                    <button class="ol-btn" type="button" data-remove="banner">Remove</button>
+                  </div>
+                </div>
+                <div class="pe-field pe-field-col">
+                  <div class="acct-row-text">
+                    <div class="acct-label">Banner color</div>
+                    <div class="acct-sub">Used when you don't have a banner picture.</div>
+                  </div>
+                  <div class="pe-swatches" id="peSwatches" role="radiogroup" aria-label="Banner color"></div>
+                </div>
+                <div class="pe-field pe-field-col">
+                  <div class="pe-bio-head"><label class="acct-label" for="peBio">About me</label><span class="pe-count" id="peCount">0/190</span></div>
+                  <textarea class="pe-bio" id="peBio" maxlength="190" rows="4" placeholder="Say something about yourself"></textarea>
+                  <div class="acct-sub">No links or contact info.</div>
+                </div>
+                <div class="pe-save-row">
+                  <button class="ol-btn ol-btn-primary" type="button" id="peSave">Save profile</button>
+                  <span class="sync-msg acct-msg pe-msg" id="peMsg"></span>
+                </div>
+              </div>
+              <div class="pe-preview" aria-label="Profile preview">
+                <div class="pe-banner" id="peBanner"></div>
+                <div class="pe-av" id="peAv"></div>
+                <div class="pe-pbody">
+                  <strong class="pe-name" id="peName"></strong>
+                  <div class="pe-ptag">Online</div>
+                  <div class="pe-ph">About me</div>
+                  <p class="pe-pbio" id="pePreviewBio"></p>
+                </div>
+              </div>
+              <input type="file" id="peFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+            </div>
+
+            <h2 class="acct-h">Membership</h2>
+            <div class="acct-card">
               <div class="acct-row">
                 <div class="acct-row-text">
-                  <div class="acct-label">Account number</div>
-                  <div class="acct-sub">Share this if you need help from support. It never changes.</div>
+                  <div class="acct-label">Your plan</div>
+                  <div class="acct-sub">See what your plan includes, upgrade or manage billing.</div>
                 </div>
-                <code class="acct-code" id="accountIdRow">#0000</code>
+                <div class="acct-inline pe-plan">
+                  <div id="membershipBadge"></div>
+                  <a class="ol-btn" href="#membership" data-tab="membership">Manage</a>
+                </div>
               </div>
+            </div>
+
+            <h2 class="acct-h">D1SC00RD</h2>
+            <div class="acct-card">
               <div class="acct-row">
                 <div class="acct-row-text">
                   <div class="acct-label">D1SC00RD</div>
@@ -198,6 +261,7 @@
   <script src="j/7642f86d0c.js"></script>
   <script src="j/025caaf19a.js"></script>
   <script src="j/295a7eb096.js"></script>
+  <script src="j/55faa5d9ae.js"></script>
   <script src="j/88f7a4141d.js"></script>
   <script src="j/0fde5d007b.js"></script>
   <script src="j/f14ee87fed.js"></script>

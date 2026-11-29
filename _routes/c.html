@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="s3-shim.js?v=522ec00a3c"></script>
+  <script src="s3-shim.js?v=32cc2f3c02"></script>
   <meta charset="UTF-8">
   <script src="j/58839beb4e.js"></script>
   <script src="j/fa8314e014.js"></script>
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/ui.css?v=61">
-  <link rel="stylesheet" href="css/page-chat.css?v=34">
+  <link rel="stylesheet" href="css/page-chat.css?v=44">
 </head>
 <body>
   <main class="ol-stage">
@@ -26,63 +26,70 @@
     </section>
 
     <div class="chat-shell hidden" id="chatShell">
-      <aside class="ol-panel roster">
-        <div class="roster-head">
-          <h1 class="ol-h2">Chat</h1>
-          <span class="dot" id="status">Connecting</span>
+      <aside class="cs-side" id="csSide" aria-label="Chat navigation">
+        <div class="cs-side-head">
+          <span class="cs-server">desync</span>
+          <span class="cs-status" id="status">Connecting</span>
+          <button class="cs-icon-btn" id="sideCollapse" type="button" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
         </div>
-
-        <div class="roster-scroll">
-          <div class="roster-label">Channels</div>
-          <div class="channel-list" id="channelList"></div>
-
-          <div class="roster-section" id="friendsSection">
-            <div class="roster-label">
-              Friends
-              <span class="label-hint" id="friendCount"></span>
-            </div>
-            <div class="friend-requests" id="friendRequests"></div>
-            <div class="friend-list" id="friendList"></div>
+        <div class="cs-tabs" role="tablist" aria-label="Chat sections">
+          <button class="cs-tab on" id="tabChannels" type="button" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/></svg><span>Channels</span><span class="cs-count" id="chBadge" hidden></span></button>
+          <button class="cs-tab" id="tabDms" type="button" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Direct Messages</span><span class="cs-count" id="dmBadge" hidden></span></button>
+        </div>
+        <div class="cs-scroll" id="viewChannels">
+          <div id="channelList"></div>
+        </div>
+        <div class="cs-scroll" id="viewDms" hidden>
+          <button class="cs-row cs-friends-btn" id="friendsBtn" type="button"><svg class="cs-row-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.3A6.5 6.5 0 0 1 21.5 20"/></svg><span class="cs-row-name">Friends</span><span class="cs-count" id="friendReqBadge" hidden></span></button>
+          <button class="cs-row cs-req-btn" id="requestsBtn" type="button" hidden><svg class="cs-row-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="cs-row-name">Message Requests</span><span class="cs-count" id="requestBadge"></span></button>
+          <div class="cs-cat"><span>Direct messages</span></div>
+          <div id="dmList"></div>
+          <div class="cs-cat"><span>Group chats</span><button class="cs-cat-add" id="newGroupBtn" type="button" aria-label="New group chat" title="New group chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          <div id="groupList"></div>
+        </div>
+        <div class="voice-dock" id="voiceDock" hidden>
+          <div class="voice-dock-info">
+            <strong id="voiceDockState">Voice connected</strong>
+            <button class="voice-dock-room" id="voiceDockRoom" type="button"></button>
           </div>
-
-          <div class="roster-section" id="groupsSection">
-            <div class="roster-label">
-              Groups
-              <button class="roster-add" id="newGroupBtn" type="button" title="New group">+</button>
-            </div>
-            <div class="group-list" id="groupList"></div>
-          </div>
-
-          <div class="roster-label">Online</div>
-          <div class="members" id="members"></div>
+          <button class="cs-icon-btn" id="voiceMuteBtn" type="button" aria-label="Mute" title="Mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <button class="cs-icon-btn cs-danger" id="voiceLeaveBtn" type="button" aria-label="Leave voice" title="Leave voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15.5c5-4.7 13-4.7 18 0l-2.3 2.3a1.4 1.4 0 0 1-1.8.1l-2-1.5a1.4 1.4 0 0 1-.5-1.3l.3-1.6a12 12 0 0 0-5.4 0l.3 1.6a1.4 1.4 0 0 1-.5 1.3l-2 1.5a1.4 1.4 0 0 1-1.8-.1z"/></svg></button>
+        </div>
+        <div class="cs-me" id="meCard">
+          <button class="cs-me-open" id="meOpen" type="button" aria-label="Your profile">
+            <span class="cs-avatar" id="meAvatar"></span>
+            <span class="cs-me-text"><strong id="meName"></strong><span id="meSub">Online</span></span>
+          </button>
+          <a class="cs-icon-btn" id="meEdit" href="u#profile" aria-label="Edit profile" title="Edit profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
         </div>
       </aside>
+      <div class="cs-scrim" id="sideScrim"></div>
 
-      <section class="ol-panel thread">
+      <section class="thread" id="thread">
         <div class="thread-head">
-          <div style="min-width:0;">
-            <h2 id="threadTitle"># General</h2>
-            <p id="threadSub">Anything goes — the main room.</p>
+          <button class="cs-icon-btn cs-open-side" id="sideOpen" type="button" aria-label="Show sidebar" title="Show sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
+          <span class="thread-ic" id="threadIcon" aria-hidden="true"></span>
+          <div class="thread-title">
+            <h2 id="threadTitle">general</h2>
+            <p id="threadSub"></p>
           </div>
           <div class="thread-actions" id="threadActions">
-            <button class="ol-btn ol-btn-sm hidden" id="callVoiceBtn" type="button" title="Voice call" aria-label="Voice call"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
-            <button class="ol-btn ol-btn-sm hidden" id="callVideoBtn" type="button" title="Video call" aria-label="Video call"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></button>
-            <button class="ol-btn ol-btn-sm" id="gameBtn" type="button" title="Play Hangman">Hangman</button>
+            <button class="cs-icon-btn hidden" id="callVoiceBtn" type="button" title="Voice call" aria-label="Voice call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>
+            <button class="cs-icon-btn hidden" id="callVideoBtn" type="button" title="Video call" aria-label="Video call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m23 7-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></button>
             <button class="ol-btn ol-btn-sm hidden" id="groupInviteBtn" type="button">Invite</button>
             <button class="ol-btn ol-btn-sm ol-btn-danger hidden" id="leaveGroupBtn" type="button">Leave</button>
             <button class="ol-btn ol-btn-sm hidden" id="backBtn" type="button">Back</button>
+            <button class="cs-icon-btn on" id="membersToggle" type="button" aria-label="Show members" title="Members" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.3A6.5 6.5 0 0 1 21.5 20"/></svg></button>
           </div>
         </div>
 
         <div class="game-panel hidden" id="gamePanel"></div>
-
         <div class="messages" id="messages"></div>
+        <div class="friends-page hidden" id="friendsPage"></div>
+        <div class="voice-stage hidden" id="voiceStage"></div>
 
         <div class="reply-bar hidden" id="replyBar">
-          <svg class="reply-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 17l-6-6 6-6"/><path d="M3 11h10a8 8 0 0 1 8 8v1"/>
-          </svg>
+          <svg class="reply-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17l-6-6 6-6"/><path d="M3 11h10a8 8 0 0 1 8 8v1"/></svg>
           <div class="reply-bar-text">
             <span class="reply-bar-to" id="replyBarTo"></span>
             <span class="reply-bar-quote" id="replyBarQuote"></span>
@@ -91,13 +98,29 @@
         </div>
 
         <div class="image-preview" id="imagePreview" hidden></div>
+        <div class="cmd-menu" id="cmdMenu" hidden role="listbox" aria-label="Commands"></div>
+        <div class="gif-picker" id="gifPicker" hidden>
+          <input class="gif-search" id="gifSearch" type="search" placeholder="Search KLIPY" autocomplete="off" aria-label="Search KLIPY">
+          <div class="gif-tabs" role="tablist" aria-label="GIF sections">
+            <button class="gif-tab on" id="gifTabTrending" type="button" role="tab" aria-selected="true">Trending</button>
+            <button class="gif-tab" id="gifTabFavs" type="button" role="tab" aria-selected="false">Favorites</button>
+          </div>
+          <div class="gif-grid" id="gifGrid"></div>
+          <div class="gif-foot">Powered by KLIPY</div>
+        </div>
         <form class="composer" id="composer">
-          <button class="composer-img" id="imageBtn" type="button" hidden aria-label="Send an image" title="Send an image (Plus & Premium)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg></button>
+          <button class="composer-tool" id="imageBtn" type="button" hidden aria-label="Send an image" title="Send an image (Plus &amp; Premium)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg></button>
           <input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
-          <input class="ol-input" id="messageInput" maxlength="500" autocomplete="off" placeholder="Message #general" aria-label="Message">
-          <button class="ol-btn ol-btn-primary" type="submit">Send</button>
+          <input class="composer-input" id="messageInput" maxlength="500" autocomplete="off" placeholder="Message #general" aria-label="Message">
+          <button class="composer-tool composer-gif" id="gifBtn" type="button" hidden aria-label="Send a GIF" title="GIFs">GIF</button>
+          <button class="composer-send" id="sendBtn" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>
         </form>
       </section>
+
+      <aside class="members-pane" id="membersPane" aria-label="Members">
+        <div class="members-head"><span class="members-title">Members</span><span class="members-count" id="onlineCount"></span></div>
+        <div class="members-scroll" id="members"></div>
+      </aside>
 
       <aside class="casino-panel hidden" id="casinoPanel" aria-label="Gambling">
         <div class="casino-me">
@@ -109,14 +132,16 @@
           <div class="casino-title">Leaderboard</div>
           <ol class="casino-board" id="casinoBoard"></ol>
         </div>
-        <div class="casino-block">
-          <div class="casino-title">Commands <span class="casino-hint">click to use</span></div>
-          <div class="casino-cmds" id="casinoCmds"></div>
-          <p class="casino-note">Play money only. Nothing here is real money.</p>
-        </div>
+        <p class="casino-note">Type / in the message box to see every command. Play money only, nothing here is real money.</p>
       </aside>
     </div>
   </main>
+
+  <div class="profile-card" id="profileCard" hidden role="dialog" aria-modal="false" aria-label="Profile"></div>
+
+  <div class="modal-overlay hm-overlay" id="hmModal">
+    <div class="hm-modal" role="dialog" aria-modal="true" aria-labelledby="hmTitle" id="hmBox"></div>
+  </div>
 
   <div class="modal-overlay" id="groupModal">
     <div class="ol-panel modal">
@@ -182,7 +207,7 @@
   <script src="j/88f7a4141d.js"></script>
 
   <script src="j/fcffa78e29.js"></script>
-  <script src="j/e8a454e420.js"></script>
+  <script src="j/24460687e4.js"></script>
   <script src="j/f14ee87fed.js"></script>
   <script type="module" src="j/125d1a1047.js"></script>
 </body>
