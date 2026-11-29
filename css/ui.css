@@ -870,3 +870,4 @@ html body .af-otp.af-invalid .af-otp-box { border-color: #ff4d4f !important; box
 .page-container.ol-stage .acct-side { animation: ds-side 0.7s 0.1s cubic-bezier(.16,1,.3,1) backwards; }
 .ol-stage.settings-page > .ol-page-head,
 .ol-stage.music .music-head { animation: ds-title 0.8s cubic-bezier(.16,1,.3,1) backwards; }
+html.ds-settled :is(.settings-section, .settings-section .ol-box, .settings-nav, .settings-nav > *, .settings-page .ol-page-head, .settings-page .ol-page-head h1, .acct-panel, .acct-card, .acct-hero, .acct-side, .acct-nav > *, .lib-section, .lib-card, .lib-side, .lib-nav > *, .music-head, .education-tools, .education-section, .education-head-top, .game-card) { animation: none !important; }
