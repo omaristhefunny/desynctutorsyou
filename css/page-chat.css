@@ -1355,7 +1355,7 @@ html.theme-vice body:not(.overlay) .chat-shell .casino-panel { background: trans
 }
 .pick-row .av { width: 28px; height: 28px; font-size: 12px; flex: none; }
 .pick-row { gap: 10px; }
-.msg.pending .msg-main { opacity: 0.55; }
+
 .msg.pending .msg-actions { display: none; }
 .fp-unblock {
   height: 34px; padding: 0 14px; border: 0; border-radius: 10px;
