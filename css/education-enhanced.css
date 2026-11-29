@@ -209,3 +209,4 @@
 .player-hint .ph-switch { border: 0; border-radius: 999px; padding: 7px 14px; background: #fff; color: #000; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
 .player-hint .ph-close { border: 0; background: transparent; color: rgba(255, 255, 255, 0.6); font-size: 14px; cursor: pointer; padding: 4px 8px; }
 .player-hint .ph-close:hover { color: #fff; }
+.education-grid .game-card { content-visibility: auto; contain-intrinsic-size: auto 180px; }
