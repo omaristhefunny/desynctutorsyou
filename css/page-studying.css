@@ -1151,3 +1151,8 @@ html.theme-vice .ai-usage {
 .ai-rail-list > :nth-child(5) { animation-delay: 0.17s; }
 .ai-rail-list > :nth-child(n+6) { animation-delay: 0.2s; }
 .ai-usage { animation-delay: 0.15s; }
+
+@media (min-width: 861px) {
+  .ai-rail,
+  html.theme-vice .ai-rail { background: transparent; }
+}
