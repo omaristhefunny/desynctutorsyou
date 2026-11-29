@@ -688,8 +688,8 @@
 .chat-shell .members { animation: ds-rise 0.8s 0.2s cubic-bezier(.16,1,.3,1) backwards; }
 .join-card { animation: ds-rise 0.85s cubic-bezier(.16,1,.3,1) backwards; }
 
-.msg { animation: chat-msg-in 0.42s cubic-bezier(.34,1.4,.64,1) backwards; transform-origin: left bottom; }
-.msg.mine { animation-name: chat-msg-mine; transform-origin: right bottom; }
+@keyframes chat-msg-new { from { opacity: 0; transform: translateY(6px); } }
+.msg.msg-new { animation: chat-msg-new 0.22s ease-out backwards; }
 .msg.flash { animation: msg-flash 1.4s ease-out; }
 
 @media (min-width: 821px) {
