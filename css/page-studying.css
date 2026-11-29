@@ -944,3 +944,14 @@ html.theme-vice .ai-chat-item.on { background: rgba(255, 255, 255, 0.1); }
   .welcome-message h2 { max-width: 11ch; }
   #screenShareBtn { display: none; }
 }
+
+.welcome-message { padding-bottom: 0; }
+.ai-suggest {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: fit-content;
+  max-width: 100%;
+}
+@media (max-width: 600px) {
+  .ai-suggest { grid-template-columns: 1fr; }
+}
