@@ -667,3 +667,49 @@
   body.rail-open:not(.overlay) .image-preview { left: calc(var(--rail-w-open) + 12px + 268px); }
   body:not(.overlay) .composer .composer-img { height: 44px; border-radius: var(--radius-sm); }
 }
+
+@keyframes chat-msg-in { from { opacity: 0; transform: translateY(10px) scale(0.96); } }
+@keyframes chat-msg-mine { from { opacity: 0; transform: translate(14px, 8px) scale(0.94); } }
+@keyframes chat-up { from { opacity: 0; transform: translateY(22px); } }
+
+.ol-stage > .chat-shell, .ol-stage > .join-card { animation: none; }
+.chat-shell .roster { animation: ds-side 0.7s cubic-bezier(.16,1,.3,1) backwards; }
+.chat-shell .roster-head { animation: ds-title 0.75s 0.05s cubic-bezier(.16,1,.3,1) backwards; }
+.chat-shell .roster-scroll > * { animation: ds-side 0.55s cubic-bezier(.16,1,.3,1) backwards; }
+.chat-shell .roster-scroll > :nth-child(1) { animation-delay: 0.1s; }
+.chat-shell .roster-scroll > :nth-child(2) { animation-delay: 0.14s; }
+.chat-shell .roster-scroll > :nth-child(3) { animation-delay: 0.18s; }
+.chat-shell .roster-scroll > :nth-child(4) { animation-delay: 0.22s; }
+.chat-shell .roster-scroll > :nth-child(5) { animation-delay: 0.26s; }
+.chat-shell .roster-scroll > :nth-child(n+6) { animation-delay: 0.3s; }
+.chat-shell .thread-head { animation: ds-title 0.75s 0.08s cubic-bezier(.16,1,.3,1) backwards; }
+.chat-shell .messages { animation: ds-rise 0.8s 0.12s cubic-bezier(.16,1,.3,1) backwards; }
+.chat-shell .composer { animation: chat-up 0.7s 0.16s cubic-bezier(.16,1,.3,1) backwards; }
+.chat-shell .members { animation: ds-rise 0.8s 0.2s cubic-bezier(.16,1,.3,1) backwards; }
+.join-card { animation: ds-rise 0.85s cubic-bezier(.16,1,.3,1) backwards; }
+
+.msg { animation: chat-msg-in 0.42s cubic-bezier(.34,1.4,.64,1) backwards; transform-origin: left bottom; }
+.msg.mine { animation-name: chat-msg-mine; transform-origin: right bottom; }
+.msg.flash { animation: msg-flash 1.4s ease-out; }
+
+@media (min-width: 821px) {
+  html body:not(.overlay) .roster,
+  html body:not(.overlay) .casino-panel {
+    border: 0 !important;
+    background: transparent;
+    box-shadow: none;
+  }
+  html body:not(.overlay) .composer {
+    border-top: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+html body .roster-head,
+html body .thread-head,
+html body .thread {
+  border: 0 !important;
+  box-shadow: none;
+}
+html body .thread-head { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html body .composer .ol-input { border-color: rgba(255, 255, 255, 0.08); background: rgba(10, 10, 10, 0.6); }
