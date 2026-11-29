@@ -1158,3 +1158,22 @@ html.theme-vice .ai-usage {
 }
 
 .ai-chat-item:hover .ai-chat-open { padding-right: 10px; }
+
+.model-menu {
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: rgba(10, 10, 10, 0.96);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.model-option { border: 0; border-radius: 12px; }
+.model-option:hover,
+.model-option-wrap:hover .model-option { background: rgba(255, 255, 255, 0.05); }
+.model-option.selected,
+.model-option[aria-selected="true"] { background: rgba(255, 255, 255, 0.08); border: 0; }
+.model-menu-note { border-top-color: rgba(255, 255, 255, 0.08); }
+html.theme-vice .model-menu { background: rgba(20, 8, 40, 0.9); border-color: rgba(255, 255, 255, 0.14); }
+.model-option.on { background: rgba(255, 255, 255, 0.08); border: 0; }
+.model-option-wrap:hover .model-option.locked { background: rgba(255, 255, 255, 0.04); }
