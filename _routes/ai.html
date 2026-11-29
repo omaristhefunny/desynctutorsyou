@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
-  <script src="s3-shim.js?v=93ea0b8559"></script>
+  <script src="s3-shim.js?v=77fa2e1d89"></script>
     <meta charset="UTF-8" />
   <script src="j/804e674263.js"></script>
   <script src="j/fcb3321302.js"></script>
@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="vendor/katex/katex.min.css">
     <script src="vendor/katex/katex.min.js" defer></script>
     <link rel="stylesheet" href="css/ui.css?v=57">
-    <link rel="stylesheet" href="css/page-studying.css?v=21">
+    <link rel="stylesheet" href="css/page-studying.css?v=22">
 </head>
   <body>
     <main class="ai-shell ol-stage">
@@ -34,11 +34,20 @@
 
         <div class="ai-usage" id="aiUsage" hidden>
           <div class="ai-usage-head">
-            <span class="ai-usage-label">Today's AI left</span>
-            <span class="ai-usage-count" id="aiUsageCount">—</span>
+            <span class="ai-usage-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></svg>
+              Usage
+            </span>
+            <span class="ai-usage-badge" id="aiUsageBadge">Free</span>
           </div>
           <div class="ai-usage-bar" aria-hidden="true"><span class="ai-usage-fill" id="aiUsageFill"></span></div>
-          <p class="ai-usage-plan" id="aiUsagePlan"></p>
+          <div class="ai-usage-stats">
+            <span id="aiUsageUsed">0% used</span>
+            <span id="aiUsageCount">100% left</span>
+            <span id="aiUsageMsgs">0 messages</span>
+            <span id="aiUsageImgs">0 images</span>
+          </div>
+          <p class="ai-usage-reset" id="aiUsageReset"></p>
           <a class="ai-usage-upgrade" id="aiUsageUpgrade" href="account.html">Get more AI</a>
         </div>
       </aside>
@@ -49,7 +58,7 @@
                   aria-label="Show chats" aria-expanded="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 6h16M4 12h16M4 18h16"/>
+              <rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>
             </svg>
           </button>
           <span class="chat-title" id="aiChatTitle">New chat</span>
@@ -79,21 +88,21 @@
           <div class="welcome-message">
             <h2>What&rsquo;s on your mind?</h2>
             <div class="ai-suggest" id="aiSuggest">
-              <button type="button" class="ai-suggest-card" data-prompt="Walk me through this problem step by step: ">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
-                <span>Solve it step by step</span>
+              <button type="button" class="ai-suggest-card" data-prompt="Teach me physics like I'm 5" data-send="1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+                <span>Teach me physics like I'm 5</span>
               </button>
-              <button type="button" class="ai-suggest-card" data-prompt="Check my answer and tell me what I got wrong: ">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
-                <span>Check my work</span>
-              </button>
-              <button type="button" class="ai-suggest-card" data-prompt="Summarize this reading into the key points: ">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
-                <span>Summarize a reading</span>
-              </button>
-              <button type="button" class="ai-suggest-card" data-prompt="Explain this simply, like I'm new to it: ">
+              <button type="button" class="ai-suggest-card" data-prompt="Tell me a story" data-send="1">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
-                <span>Explain it plainly</span>
+                <span>Tell me a story</span>
+              </button>
+              <button type="button" class="ai-suggest-card" data-prompt="What is compound interest" data-send="1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>
+                <span>What is compound interest</span>
+              </button>
+              <button type="button" class="ai-suggest-card" data-prompt="Explain cybersecurity in very simple terms" data-send="1">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+                <span>Explain cybersecurity in very simple terms</span>
               </button>
             </div>
           </div>
@@ -139,11 +148,11 @@
       </section>
     </main>
 
-  <script src="j/0daf032e6c.js"></script>
-  <script src="j/754973c311.js"></script>
-  <script src="j/bbdcf64cc1.js"></script>
-  <script src="j/e241348182.js"></script>
-  <script src="j/93ac1ae1cd.js"></script>
+  <script src="j/85b0043fcd.js"></script>
+  <script src="j/11ca790679.js"></script>
+  <script src="j/7d6d675b93.js"></script>
+  <script src="j/0f9b1f2980.js"></script>
+  <script src="j/af40da0761.js"></script>
 
   <script src="j/9f11bae055.js"></script>
   <script src="j/88f7a4141d.js"></script>
