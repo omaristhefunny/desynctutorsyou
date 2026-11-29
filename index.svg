@@ -12,7 +12,7 @@
   window.__desyncApiBase = "https://desynctutoring.com";
   window.__desyncMusicUrl = new URL("article.html", location.href).href;
   ]]></script>
-  <script href="j/1bfef614cd.js"></script>
+  <script href="j/2962178617.js"></script>
   <script><![CDATA[
   (function () {
     var BASE = new URL("./", location.href).href;
