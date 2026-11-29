@@ -1034,5 +1034,20 @@ html.theme-vice .ai-usage { background: rgba(20, 8, 40, 0.4); }
 @media (max-width: 860px) {
   .ai-shell.ol-stage, .ai-shell.rail-collapsed { grid-template-columns: minmax(0, 1fr); }
   .ai-shell.rail-collapsed .ai-rail { opacity: 1; pointer-events: auto; }
-  .ai-rail { background: rgba(8, 8, 10, 0.96); transition: transform 0.28s cubic-bezier(.32,.72,0,1); }
+  .ai-rail { background: #08080a; transition: transform 0.28s cubic-bezier(.32,.72,0,1); }
+}
+
+.ai-shell.ol-stage { grid-template-columns: 216px minmax(0, 1fr); }
+.ai-rail > * { min-width: 216px; }
+.ai-shell.rail-collapsed { grid-template-columns: 0px minmax(0, 1fr); }
+.ai-chat-item { position: relative; }
+.ai-chat-open { padding-right: 10px; }
+.ai-chat-del { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); margin: 0; border-radius: 8px; background: rgba(20, 20, 22, 0.9); }
+.ai-chat-item:hover .ai-chat-open { padding-right: 34px; }
+.ai-suggest-card { text-align: left; white-space: nowrap; }
+@media (max-width: 860px) {
+  .ai-shell.ol-stage, .ai-shell.rail-collapsed { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .ai-suggest-card { white-space: normal; }
 }
