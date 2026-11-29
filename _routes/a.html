@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  <script src="s3-shim.js?v=4880ff8fdd"></script>
+    <meta charset="UTF-8" />
+  <script src="j/804e674263.js"></script>
+  <script src="j/fcb3321302.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Chat | desync</title>
+    <link rel="icon" href="images/onlylessons.png" type="image/x-icon" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="vendor/katex/katex.min.css">
+    <script src="vendor/katex/katex.min.js" defer></script>
+    <link rel="stylesheet" href="css/ui.css?v=57">
+    <link rel="stylesheet" href="css/page-studying.css?v=30">
+</head>
+  <body>
+    <main class="ai-shell ol-stage">
+
+      <aside class="ai-rail" id="aiRail">
+        <div class="ai-rail-head">
+          <button class="ai-new" type="button" id="aiNewChat" title="New chat" aria-label="New chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            <span>New chat</span>
+          </button>
+        </div>
+        <div class="ai-rail-list" id="aiChatList"></div>
+
+        <div class="ai-usage" id="aiUsage" hidden>
+          <div class="ai-usage-head">
+            <span class="ai-usage-big" id="aiUsageCount">100%</span>
+            <span class="ai-usage-badge" id="aiUsageBadge">Free</span>
+          </div>
+          <span class="ai-usage-sub" id="aiUsageUsed">of today's AI left</span>
+          <div class="ai-usage-bar" aria-hidden="true"><span class="ai-usage-fill" id="aiUsageFill"></span></div>
+          <span class="ai-usage-meta" id="aiUsageMsgs">0 messages, 0 images</span>
+          <span class="ai-usage-meta" id="aiUsageReset"></span>
+          <a class="ai-usage-upgrade" id="aiUsageUpgrade" href="u">Get more AI</a>
+        </div>
+      </aside>
+
+      <section class="ai-main" id="aiMain">
+        <header class="chat-header">
+          <button class="ai-rail-toggle" type="button" id="aiRailToggle"
+                  aria-label="Show chats" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>
+            </svg>
+          </button>
+          <span class="chat-title" id="aiChatTitle">New chat</span>
+        </header>
+
+        <div class="ai-gate" id="aiGate" hidden>
+          <div class="ai-gate-card">
+            <div class="ai-gate-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                   stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="10.5" width="16" height="10" rx="2"/>
+                <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>
+              </svg>
+            </div>
+            <h2>Sign in to use the AI</h2>
+            <p>Your daily AI is tracked on your account, so the AI needs one.
+               Signing up is free and comes with <strong id="aiGateFree">4&times;</strong> the daily AI guests get.</p>
+            <div class="ai-gate-actions">
+              <a class="ol-btn ol-btn-primary" href="u">Sign in or sign up</a>
+              <a class="ol-btn" href="u#plans">See plans</a>
+            </div>
+            <ul class="ai-gate-models" id="aiGateModels"></ul>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <div class="welcome-message">
+            <h2>What&rsquo;s on your mind?</h2>
+            <div class="ai-suggest" id="aiSuggest">
+              <button type="button" class="ai-suggest-card" data-prompt="Teach me physics like I'm 5">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>
+                <span>Teach me physics like I'm 5</span>
+              </button>
+              <button type="button" class="ai-suggest-card" data-prompt="Tell me a story">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+                <span>Tell me a story</span>
+              </button>
+              <button type="button" class="ai-suggest-card" data-prompt="What is compound interest">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>
+                <span>What is compound interest</span>
+              </button>
+              <button type="button" class="ai-suggest-card" data-prompt="Explain cybersecurity in very simple terms">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+                <span>Explain cybersecurity in very simple terms</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <div class="chat-input-wrapper">
+            <div class="image-preview" id="imagePreview" style="display: none;">
+              <img id="previewImg" alt="Upload preview">
+              <button type="button" class="remove-img" onclick="removeImage()" aria-label="Remove image">×</button>
+            </div>
+            <div class="composer-row">
+              <input type="file" id="imageInput" accept="image/*" style="display: none;" onchange="handleImageSelect(event)">
+              <textarea class="chat-input" id="chatInput" placeholder="Message desync" rows="1"></textarea>
+              <div class="composer-tools">
+                <button type="button" class="attach-btn" onclick="document.getElementById('imageInput').click()" title="Add an image" aria-label="Add an image">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
+                  
+                </button>
+                <button type="button" class="attach-btn" id="screenShareBtn" title="Share your screen with the AI" aria-label="Share your screen with the AI">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg>
+                  
+                </button>
+                <span class="composer-gap"></span>
+                <div class="model-picker" id="modelPicker">
+                  <button class="model-trigger" type="button" id="modelTrigger"
+                          aria-haspopup="listbox" aria-expanded="false" aria-label="Model">
+                    <span class="model-trigger-name" id="modelTriggerName">Loading…</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M6 9l6 6 6-6"/>
+                    </svg>
+                  </button>
+                  <div class="model-menu" id="modelMenu" role="listbox" hidden></div>
+                </div>
+                <button class="send-btn" id="sendBtn" aria-label="Send">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  <script src="j/d79eeabc72.js"></script>
+  <script src="j/11ca790679.js"></script>
+  <script src="j/7119f9ca6e.js"></script>
+  <script src="j/084e6488c3.js"></script>
+  <script src="j/7b8d07c2af.js"></script>
+
+  <script src="j/8ce0cbeba3.js"></script>
+  <script src="j/88f7a4141d.js"></script>
+  <script src="j/75c3ceff5d.js"></script>
+  <script src="j/14736b8473.js"></script>
+  <script type="module" src="j/125d1a1047.js"></script>
+</body>
+</html>

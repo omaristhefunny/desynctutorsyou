@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="s3-shim.js?v=4880ff8fdd"></script>
+  <meta charset="UTF-8">
+  <script src="j/804e674263.js"></script>
+  <script src="j/fcb3321302.js"></script>
+  <title>Settings | desync</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quizlet"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/ui.css?v=57">
+  <link rel="stylesheet" href="css/page-settings.css?v=10">
+</head>
+<body>
+
+  <main class="ol-stage settings-page">
+    <div class="ol-page-head">
+      <h1 class="ol-page-title">Settings</h1>
+      <p class="ol-page-sub">Appearance, privacy, and how desync behaves on this device.</p>
+    </div>
+
+    <nav class="settings-nav" aria-label="Settings sections">
+      <a href="#appearance">Appearance</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#chat">Chat</a>
+      <a href="#ads">Ads</a>
+      <a href="#data">Data</a>
+    </nav>
+
+    <div class="settings-sections">
+
+      <section class="settings-section" id="appearance">
+        <h2 class="settings-section-title">Appearance</h2>
+
+        <div class="ol-box">
+          <div class="ol-box-head">
+            <div class="ol-box-eyebrow">Theme</div>
+            <div class="ol-box-title">Accent colour</div>
+            <p class="ol-box-desc">
+              Sets the colour used across the site — buttons, the active sidebar item,
+              focus rings and highlights. White is the default; the wordmark stays
+              white either way.
+            </p>
+          </div>
+          <div class="ol-box-body">
+            <div class="ol-row-stack">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Presets</div>
+                <div class="ol-row-desc">Applies immediately. No reload needed.</div>
+              </div>
+              <div class="ol-row-control">
+                <div class="swatches" id="themeSwatches" role="radiogroup" aria-label="Accent colour presets"></div>
+              </div>
+            </div>
+
+            <div class="ol-row">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Custom colour</div>
+                <div class="ol-row-desc">Pick anything, or type a hex value like #ff9900.</div>
+              </div>
+              <div class="ol-row-control">
+                <input type="color" class="color-well" id="themeColorInput" aria-label="Custom accent colour">
+                <input type="text" class="ol-input hex-input" id="themeHexInput" placeholder="#4d7cff"
+                       spellcheck="false" autocomplete="off" aria-label="Accent colour hex value">
+              </div>
+            </div>
+
+            <div class="ol-row">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Reset to default</div>
+                <div class="ol-row-desc">Puts the accent back to white.</div>
+              </div>
+              <div class="ol-row-control">
+                <button class="ol-btn" type="button" id="themeResetBtn">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ol-box">
+          <div class="ol-box-head">
+            <div class="ol-box-eyebrow">Layout</div>
+            <div class="ol-box-title">Interface shape</div>
+            <p class="ol-box-desc">
+              How corners are drawn across the site — panels, buttons, inputs
+              and the sidebar. Pill is the default.
+            </p>
+          </div>
+          <div class="ol-box-body">
+            <div class="ol-row-stack">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Style</div>
+                <div class="ol-row-desc">Applies immediately. No reload needed.</div>
+              </div>
+              <div class="ol-row-control">
+                <div class="shape-options" id="shapeOptions" role="radiogroup" aria-label="Interface shape"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ol-box">
+          <div class="ol-box-head">
+            <div class="ol-box-eyebrow">Privacy</div>
+            <div class="ol-box-title">Tab appearance</div>
+            <p class="ol-box-desc">
+              Make this browser tab show another site's name and icon, so it
+              blends in with your other tabs. Only the tab changes; desync works the same.
+            </p>
+          </div>
+          <div class="ol-box-body">
+            <div class="ol-row-stack">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Look like</div>
+                <div class="ol-row-desc">Applies right away, and is saved to your account when you're logged in.</div>
+              </div>
+              <div class="ol-row-control">
+                <div class="look-options" id="tabLookOptions" role="radiogroup" aria-label="Tab appearance"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ol-box">
+          <div class="ol-box-head">
+            <div class="ol-box-eyebrow">Background</div>
+            <div class="ol-box-title">Motion and effects</div>
+            <p class="ol-box-desc">Turn these off to save battery, or if they get in the way.</p>
+          </div>
+          <div class="ol-box-body">
+            <div class="ol-row ol-row-stack">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Background effect</div>
+                <div class="ol-row-desc">The effect drawn behind every page, in your accent colour. Choose None to turn it off.</div>
+              </div>
+              <div class="bg-effect-grid" id="bgEffectGrid"></div>
+            </div>
+
+            <div class="ol-row">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Loading screen</div>
+                <div class="ol-row-desc">The full-screen splash shown while a page loads.</div>
+              </div>
+              <div class="ol-row-control">
+                <label class="ol-switch">
+                  <input type="checkbox" id="loadingScreenToggle">
+                  <span class="ol-switch-track"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-section" id="privacy">
+        <div class="ol-box">
+          <div class="ol-box-head">
+            <div class="ol-box-eyebrow">Browser</div>
+            <div class="ol-box-title">Web engine</div>
+            <p class="ol-box-desc">
+              Which engine opens sites in the browser. If a site won't load or
+              you can't click or scroll on it, try the other engine. You can also
+              switch with the SJ / UV button in the browser's toolbar.
+            </p>
+          </div>
+          <div class="ol-box-body">
+            <div class="ol-row">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Engine</div>
+                <div class="ol-row-desc">Auto uses Engine B for TikTok and Engine A for everything else.</div>
+              </div>
+              <div class="ol-row-control">
+                <select class="ol-select" id="proxyEngineSelect" aria-label="Web engine">
+                  <option value="auto">Auto (recommended)</option>
+                  <option value="k3d8q1">Engine A</option>
+                  <option value="p9z2m6">Engine B</option>
+                </select>
+              </div>
+            </div>
+            <div class="ol-row">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Connection</div>
+                <div class="ol-row-desc">Wisp is the default tunnel. Bare sends every site through the bare server instead &mdash; try it if a site won't load over Wisp. (Uses Engine A.)</div>
+              </div>
+              <div class="ol-row-control">
+                <select class="ol-select" id="proxyTransportSelect" aria-label="Web connection">
+                  <option value="wisp">Wisp (recommended)</option>
+                  <option value="bare">Bare</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="settings-section-title">Privacy</h2>
+
+        <div class="ol-box">
+          <div class="ol-box-head">
+            <div class="ol-box-eyebrow">Panic</div>
+            <div class="ol-box-title">Panic key</div>
+            <p class="ol-box-desc">
+              Press the bound key and the whole tab leaves for the address below.
+              It is ignored while you are typing in a text box, so a letter key
+              is still safe to bind.
+            </p>
+          </div>
+          <div class="ol-box-body">
+            <div class="ol-row">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Bound key</div>
+                <div class="ol-row-desc">Click Rebind, then press any key.</div>
+              </div>
+              <div class="ol-row-control">
+                <kbd class="key-display" id="panicKeyDisplay">`</kbd>
+                <button class="ol-btn" type="button" id="panicRebindBtn">Rebind</button>
+                <button class="ol-btn" type="button" id="panicClearBtn">Unbind</button>
+              </div>
+            </div>
+
+            <div class="ol-row-stack">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Panic destination</div>
+                <div class="ol-row-desc">Where the tab goes. Leave as about:blank for a plain empty page.</div>
+              </div>
+              <div class="ol-row-control">
+                <input type="text" class="ol-input" id="panicUrlInput"
+                       placeholder="about:blank" spellcheck="false" autocomplete="off">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ol-box">
+          <div class="ol-box-head">
+            <div class="ol-box-eyebrow">Tab</div>
+            <div class="ol-box-title">Anti-close warning</div>
+            <p class="ol-box-desc">
+              Asks you to confirm before the tab closes or reloads, so you don't
+              lose your place by accident. The panic key still leaves instantly.
+            </p>
+          </div>
+          <div class="ol-box-body">
+            <div class="ol-row">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Warn before closing</div>
+                <div class="ol-row-desc">Your browser shows a "Leave site?" prompt first.</div>
+              </div>
+              <div class="ol-row-control">
+                <label class="ol-switch">
+                  <input type="checkbox" id="antiCloseToggle">
+                  <span class="ol-switch-track"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ol-box">
+          <div class="ol-box-head">
+            <div class="ol-box-eyebrow">Cover tab</div>
+            <div class="ol-box-title">Cover tab</div>
+            <p class="ol-box-desc">
+              Moves desync into a blank cover tab that leaves nothing in your
+              history. This tab then goes to your panic destination (or Google).
+              Your browser may ask you to allow popups the first time.
+            </p>
+          </div>
+          <div class="ol-box-body">
+            <div class="ol-row">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Open in a cover tab on launch</div>
+                <div class="ol-row-desc">Every time you open desync, it moves itself into a cover tab.</div>
+              </div>
+              <div class="ol-row-control">
+                <label class="ol-switch">
+                  <input type="checkbox" id="autoBlankToggle">
+                  <span class="ol-switch-track"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="ol-row">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Do it now</div>
+                <div class="ol-row-desc">Move this session into a cover tab right away.</div>
+              </div>
+              <div class="ol-row-control">
+                <button class="ol-btn" type="button" id="coverOpenBtn">Open cover tab</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-section" id="chat">
+        <h2 class="settings-section-title">Chat</h2>
+
+        <div class="ol-box">
+          <div class="ol-box-head">
+            <div class="ol-box-eyebrow">Notifications</div>
+            <div class="ol-box-title">Direct messages</div>
+            <p class="ol-box-desc">Only applies to messages that arrive while chat is open.</p>
+          </div>
+          <div class="ol-box-body">
+            <div class="ol-row">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Play a sound on new DMs</div>
+                <div class="ol-row-desc">Off by default.</div>
+              </div>
+              <div class="ol-row-control">
+                <label class="ol-switch">
+                  <input type="checkbox" id="dmSoundToggle">
+                  <span class="ol-switch-track"></span>
+                </label>
+              </div>
+            </div>
+            <div class="ol-row">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Silence incoming calls</div>
+                <div class="ol-row-desc">Do Not Disturb — reject all voice/video call requests.</div>
+              </div>
+              <div class="ol-row-control">
+                <label class="ol-switch">
+                  <input type="checkbox" id="callsDndToggle">
+                  <span class="ol-switch-track"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ol-box">
+          <div class="ol-box-head">
+            <div class="ol-box-eyebrow">Safety</div>
+            <div class="ol-box-title">Moderation and blocking</div>
+            <p class="ol-box-desc">
+              Public rooms are checked automatically before a message is shown to
+              anyone. Direct messages are never sent to moderation — they are
+              private, and unwanted DMs are handled by blocking instead.
+            </p>
+          </div>
+          <div class="ol-box-body">
+            <div class="ol-row">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Blocked people</div>
+                <div class="ol-row-desc">Blocking is managed from a person's name in chat. A block hides their messages and stops their DMs reaching you.</div>
+              </div>
+              <div class="ol-row-control">
+                <a class="ol-btn" href="c">Open chat</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-section" id="ads">
+        <h2 class="settings-section-title">Ads</h2>
+
+        <div class="ol-box">
+          <div class="ol-box-head">
+            <div class="ol-box-eyebrow">Your plan</div>
+            <div class="ol-box-title">Ads on this account</div>
+            <p class="ol-box-desc">
+              desync is free to use. Ads pay for the servers and go toward
+              charity, so leaving them on helps keep it that way.
+            </p>
+          </div>
+          <div class="ol-box-body">
+            <div class="ol-row">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Current plan</div>
+                <div class="ol-row-desc" id="adsPlanDesc">Checking…</div>
+              </div>
+              <div class="ol-row-control">
+                <span class="plan-pill" id="adsPlanPill">…</span>
+              </div>
+            </div>
+
+            <div class="ol-row">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Remove ads</div>
+                <div class="ol-row-desc">
+                  Plans start at $1 and add more daily AI, the better
+                  AI models, and VIP support.
+                </div>
+              </div>
+              <div class="ol-row-control">
+                <a class="ol-btn ol-btn-primary" id="adsUpgradeBtn" href="u">Get a plan</a>
+              </div>
+            </div>
+
+            <div class="ol-row">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Why am I seeing ads?</div>
+                <div class="ol-row-desc">Reopen the explainer shown to new visitors.</div>
+              </div>
+              <div class="ol-row-control">
+                <button class="ol-btn" type="button" id="adsNoticeBtn">Show notice</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-section" id="data">
+        <h2 class="settings-section-title">Data</h2>
+
+        <div class="ol-box">
+          <div class="ol-box-head">
+            <div class="ol-box-eyebrow">Local storage</div>
+            <div class="ol-box-title">Your saved data</div>
+            <p class="ol-box-desc">
+              Everything on this page is stored in this browser only. Export it to
+              carry your settings, apps and preferences to another device.
+            </p>
+          </div>
+          <div class="ol-box-body">
+            <div class="ol-row">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Export</div>
+                <div class="ol-row-desc">Downloads a JSON file of your settings.</div>
+              </div>
+              <div class="ol-row-control">
+                <button class="ol-btn" type="button" onclick="exportData()">Export data</button>
+              </div>
+            </div>
+
+            <div class="ol-row">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Import</div>
+                <div class="ol-row-desc">Restores from a file you exported earlier.</div>
+              </div>
+              <div class="ol-row-control">
+                <input type="file" id="importFileInput" hidden accept=".json,.txt" onchange="importData(event)">
+                <button class="ol-btn" type="button"
+                        onclick="document.getElementById('importFileInput').click()">Import data</button>
+              </div>
+            </div>
+
+            <div class="ol-row">
+              <div class="ol-row-main">
+                <div class="ol-row-label">Clear everything</div>
+                <div class="ol-row-desc">Wipes all local data, including your login. This cannot be undone.</div>
+              </div>
+              <div class="ol-row-control">
+                <button class="ol-btn ol-btn-danger" type="button" onclick="clearData()">Clear data</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="j/8e839ce60e.js"></script>
+  <script src="j/8ce0cbeba3.js"></script>
+  <script src="j/7b2592357a.js"></script>
+  <script src="j/56ef069462.js"></script>
+  <script src="j/7642f86d0c.js"></script>
+  <script src="j/b3b92d7209.js"></script>
+  <script src="j/8e6f525625.js"></script>
+  <script src="j/88f7a4141d.js"></script>
+  <script src="j/75c3ceff5d.js"></script>
+  <script src="j/14736b8473.js"></script>
+  <script type="module" src="j/125d1a1047.js"></script>
+</body>
+</html>
