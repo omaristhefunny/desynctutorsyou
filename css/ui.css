@@ -542,8 +542,11 @@ body.rail-open .ol-toggle svg { transform: rotate(0deg); }
 @view-transition { navigation: auto; }
 @keyframes ol-vt-out { to { opacity: 0; scale: 0.985; filter: blur(3px); } }
 @keyframes ol-vt-in  { from { opacity: 0; scale: 1.012; filter: blur(4px); } to { opacity: 1; scale: 1; filter: none; } }
-::view-transition-old(root) { animation: ol-vt-out 0.14s cubic-bezier(0.4, 0, 1, 1) both; }
-::view-transition-new(root) { animation: ol-vt-in 0.26s cubic-bezier(0.28, 0.11, 0.32, 1) both; }
+@keyframes ol-vt-fade-out { 0%, 45% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ol-vt-fade-in { 0%, 45% { opacity: 0; } 100% { opacity: 1; } }
+::view-transition-old(root) { animation: ol-vt-fade-out 0.32s linear both; }
+::view-transition-new(root) { animation: ol-vt-fade-in 0.32s linear both; }
+::view-transition-image-pair(root) { isolation: auto; }
 .ol-sidebar { view-transition-name: ol-rail; }
 ::view-transition-group(ol-rail), ::view-transition-new(ol-rail) { animation: none; }
 ::view-transition-old(ol-rail) { animation: none; display: none; }
