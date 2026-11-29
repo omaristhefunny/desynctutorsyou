@@ -1156,3 +1156,5 @@ html.theme-vice .ai-usage {
   .ai-rail,
   html.theme-vice .ai-rail { background: transparent; }
 }
+
+.ai-chat-item:hover .ai-chat-open { padding-right: 10px; }
