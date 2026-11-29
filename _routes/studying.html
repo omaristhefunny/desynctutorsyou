@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="vendor/katex/katex.min.css">
     <script src="vendor/katex/katex.min.js" defer></script>
     <link rel="stylesheet" href="css/ui.css?v=57">
-    <link rel="stylesheet" href="css/page-studying.css?v=18">
+    <link rel="stylesheet" href="css/page-studying.css?v=19">
 </head>
   <body>
     <main class="ai-shell ol-stage">
@@ -78,7 +78,24 @@
         <div class="chat-messages" id="chatMessages">
           <div class="welcome-message">
             <h2>What&rsquo;s on your mind?</h2>
-            <p>Ask anything. Add an image or share your screen and it can work through it with you.</p>
+            <div class="ai-suggest" id="aiSuggest">
+              <button type="button" class="ai-suggest-card" data-prompt="Walk me through this problem step by step: ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
+                <span>Solve it step by step</span>
+              </button>
+              <button type="button" class="ai-suggest-card" data-prompt="Check my answer and tell me what I got wrong: ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+                <span>Check my work</span>
+              </button>
+              <button type="button" class="ai-suggest-card" data-prompt="Summarize this reading into the key points: ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+                <span>Summarize a reading</span>
+              </button>
+              <button type="button" class="ai-suggest-card" data-prompt="Explain this simply, like I'm new to it: ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+                <span>Explain it plainly</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -94,11 +111,11 @@
               <div class="composer-tools">
                 <button type="button" class="attach-btn" onclick="document.getElementById('imageInput').click()" title="Add an image" aria-label="Add an image">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>
-                  <span>Image</span>
+                  
                 </button>
                 <button type="button" class="attach-btn" id="screenShareBtn" title="Share your screen with the AI" aria-label="Share your screen with the AI">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg>
-                  <span>Screen</span>
+                  
                 </button>
                 <span class="composer-gap"></span>
                 <div class="model-picker" id="modelPicker">
@@ -116,24 +133,6 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
                 </button>
               </div>
-            </div>
-            <div class="ai-suggest" id="aiSuggest">
-              <button type="button" class="ai-suggest-card" data-prompt="Walk me through this problem step by step: ">
-                <span class="ai-suggest-title">Solve it step by step</span>
-                <span class="ai-suggest-sub">paste a homework problem</span>
-              </button>
-              <button type="button" class="ai-suggest-card" data-prompt="Check my answer and tell me what I got wrong: ">
-                <span class="ai-suggest-title">Check my work</span>
-                <span class="ai-suggest-sub">add a photo of your answer</span>
-              </button>
-              <button type="button" class="ai-suggest-card" data-prompt="Summarize this reading into the key points: ">
-                <span class="ai-suggest-title">Summarize a reading</span>
-                <span class="ai-suggest-sub">key points from long text</span>
-              </button>
-              <button type="button" class="ai-suggest-card" data-prompt="Explain this simply, like I'm new to it: ">
-                <span class="ai-suggest-title">Explain it plainly</span>
-                <span class="ai-suggest-sub">no jargon, short answer</span>
-              </button>
             </div>
           </div>
         </div>
