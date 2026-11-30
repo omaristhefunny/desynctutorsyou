@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="s3-shim.js?v=ca5a6742ce"></script>
+  <script src="s3-shim.js?v=831ad99eae"></script>
   <meta charset="UTF-8">
   <script src="j/58839beb4e.js"></script>
   <script src="j/fa8314e014.js"></script>
@@ -99,6 +99,11 @@
 
         <div class="image-preview" id="imagePreview" hidden></div>
         <div class="cmd-menu" id="cmdMenu" hidden role="listbox" aria-label="Commands"></div>
+        <div class="music-picker" id="musicPicker" hidden>
+          <div class="mp-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><strong>Share music</strong></div>
+          <div class="mp-label">Recently played</div>
+          <div class="mp-list" id="musicList"></div>
+        </div>
         <div class="gif-picker" id="gifPicker" hidden>
           <input class="gif-search" id="gifSearch" type="search" placeholder="Search KLIPY" autocomplete="off" aria-label="Search KLIPY">
           <div class="gif-tabs" role="tablist" aria-label="GIF sections">
@@ -112,6 +117,7 @@
           <button class="composer-tool" id="imageBtn" type="button" hidden aria-label="Send an image" title="Send an image (Plus &amp; Premium)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg></button>
           <input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
           <input class="composer-input" id="messageInput" maxlength="500" autocomplete="off" placeholder="Message #general" aria-label="Message">
+          <button class="composer-tool" id="musicBtn" type="button" aria-label="Share music" title="Share music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
           <button class="composer-tool composer-gif" id="gifBtn" type="button" hidden aria-label="Send a GIF" title="GIFs">GIF</button>
           <button class="composer-send" id="sendBtn" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>
         </form>
@@ -138,6 +144,10 @@
   </main>
 
   <div class="profile-card" id="profileCard" hidden role="dialog" aria-modal="false" aria-label="Profile"></div>
+
+  <div class="modal-overlay hm-overlay" id="bgModal">
+    <div class="hm-modal bg-modal" role="dialog" aria-modal="true" aria-labelledby="bgTitle" id="bgBox"></div>
+  </div>
 
   <div class="modal-overlay hm-overlay" id="hmModal">
     <div class="hm-modal" role="dialog" aria-modal="true" aria-labelledby="hmTitle" id="hmBox"></div>
@@ -207,7 +217,7 @@
   <script src="j/88f7a4141d.js"></script>
 
   <script src="j/fcffa78e29.js"></script>
-  <script src="j/cd9df68fb8.js"></script>
+  <script src="j/dbd81f6e3e.js"></script>
   <script src="j/f14ee87fed.js"></script>
   <script type="module" src="j/125d1a1047.js"></script>
 </body>
