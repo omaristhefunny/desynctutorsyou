@@ -1537,3 +1537,36 @@ html.theme-vice body:not(.overlay) .chat-shell .casino-panel { background: trans
 .crd { font-size: max(9px, calc(var(--size) / 64)); }
 .hm-danger { background: #dc2626; color: #fff; }
 .hm-danger:hover { background: #ef4444; color: #fff; }
+
+@property --side-w { syntax: "<length>"; inherits: true; initial-value: 268px; }
+@property --mem-w { syntax: "<length>"; inherits: true; initial-value: 244px; }
+.chat-shell { transition: --side-w 0.3s cubic-bezier(.32, .72, 0, 1), --mem-w 0.3s cubic-bezier(.32, .72, 0, 1), left 0.18s ease; }
+.cs-side > *, .members-pane > * { transition: opacity 0.2s ease, transform 0.3s cubic-bezier(.32, .72, 0, 1); }
+.chat-shell.side-collapsed .cs-side, .chat-shell.members-hidden .members-pane { visibility: visible; }
+.chat-shell.side-collapsed .cs-side > * { opacity: 0; transform: translateX(-14px); pointer-events: none; }
+.chat-shell.members-hidden .members-pane > * { opacity: 0; transform: translateX(14px); pointer-events: none; }
+.cs-open-side { transition: opacity 0.2s ease; }
+@media (min-width: 861px) and (max-width: 1100px) {
+  .chat-shell .members-pane {
+    position: absolute; top: 56px; right: 0; bottom: 0; width: 244px; z-index: 30;
+    visibility: visible; background: #0b0b0d; box-shadow: -12px 0 30px rgba(0, 0, 0, 0.45);
+    transform: translateX(0); transition: transform 0.3s cubic-bezier(.32, .72, 0, 1), box-shadow 0.3s ease;
+  }
+  .chat-shell.members-hidden .members-pane { transform: translateX(105%); box-shadow: none; }
+  .chat-shell.members-hidden .members-pane > * { opacity: 1; transform: none; }
+}
+@media (max-width: 860px) {
+  .chat-shell .members-pane, .chat-shell:not(.members-hidden) .members-pane {
+    display: flex; position: fixed; top: 56px; right: 0; bottom: 84px; width: min(280px, 86vw); z-index: 40;
+    visibility: visible; background: #0b0b0d; box-shadow: -12px 0 30px rgba(0, 0, 0, 0.5);
+    transform: translateX(0); transition: transform 0.28s cubic-bezier(.32, .72, 0, 1), box-shadow 0.28s ease;
+  }
+  .chat-shell.members-hidden .members-pane { transform: translateX(105%); box-shadow: none; }
+  .chat-shell.members-hidden .members-pane > * { opacity: 1; transform: none; }
+  .chat-shell.side-collapsed .cs-side > * { opacity: 1; transform: none; pointer-events: auto; }
+  .chat-shell .cs-scrim { display: block; position: fixed; inset: 0 0 84px 0; z-index: 45; background: rgba(0, 0, 0, 0.5); opacity: 0; pointer-events: none; transition: opacity 0.24s ease; }
+  .chat-shell.side-open .cs-scrim { opacity: 1; pointer-events: auto; }
+}
+body.overlay .chat-shell .cs-scrim { display: block; position: fixed; inset: 0; z-index: 45; background: rgba(0, 0, 0, 0.5); opacity: 0; pointer-events: none; transition: opacity 0.24s ease; }
+body.overlay .chat-shell.side-open .cs-scrim { opacity: 1; pointer-events: auto; }
+html body:not(.overlay) .chat-shell, html body .chat-shell { transition: --side-w 0.3s cubic-bezier(.32, .72, 0, 1), --mem-w 0.3s cubic-bezier(.32, .72, 0, 1), left 0.18s ease; }
