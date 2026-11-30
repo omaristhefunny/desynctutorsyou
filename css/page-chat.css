@@ -1571,3 +1571,21 @@ body.overlay .chat-shell .cs-scrim { display: block; position: fixed; inset: 0; 
 body.overlay .chat-shell.side-open .cs-scrim { opacity: 1; pointer-events: auto; }
 html body:not(.overlay) .chat-shell, html body .chat-shell { transition: --side-w 0.3s cubic-bezier(.32, .72, 0, 1), --mem-w 0.3s cubic-bezier(.32, .72, 0, 1), left 0.18s ease; }
 .pc-banner.is-loading, .pc-banner.has-img { background: #18181c; }
+
+.av-dot.away { background: #e0a33a; }
+.mem-row.is-away .mem-name, .mem-row.is-away .av > img { opacity: 0.6; }
+.members-head .members-title { margin-right: auto; }
+.flags-btn {
+  position: relative; display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 6px;
+  border: 0; border-radius: 8px; background: none; color: var(--text-dim); cursor: pointer;
+}
+.flags-btn[hidden] { display: none; }
+.flags-btn:hover { background: rgba(255, 255, 255, 0.06); color: var(--text); }
+.flags-btn svg { width: 17px; height: 17px; }
+.modal.flags-modal { width: min(560px, 100%); max-height: calc(100vh - 40px); }
+.flags-list { display: flex; flex-direction: column; gap: 4px; min-height: 0; overflow-y: auto; }
+.flag-row { display: flex; align-items: flex-start; gap: 12px; padding: 10px 4px; }
+.flag-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; font-size: 13px; color: var(--text-dim); }
+.flag-text strong { font-size: 14.5px; color: var(--text); overflow-wrap: anywhere; }
+.flag-acts { display: flex; gap: 6px; flex: none; }
+@media (max-width: 560px) { .flag-row { flex-wrap: wrap; } .flag-acts { width: 100%; padding-left: 44px; } }

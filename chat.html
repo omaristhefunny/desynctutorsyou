@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="s3-shim.js?v=1f1488497b"></script>
+  <script src="s3-shim.js?v=936d6ee8f5"></script>
   <meta charset="UTF-8">
   <script src="j/58839beb4e.js"></script>
   <script src="j/fa8314e014.js"></script>
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/ui.css?v=61">
-  <link rel="stylesheet" href="css/page-chat.css?v=52">
+  <link rel="stylesheet" href="css/page-chat.css?v=53">
 </head>
 <body>
   <main class="ol-stage">
@@ -124,7 +124,7 @@
       </section>
 
       <aside class="members-pane" id="membersPane" aria-label="Members">
-        <div class="members-head"><span class="members-title">Members</span><span class="members-count" id="onlineCount"></span></div>
+        <div class="members-head"><span class="members-title">Members</span><button class="flags-btn" id="flagsBtn" type="button" hidden aria-label="Flagged accounts" title="Flagged accounts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h13l-2.5 4.5L18 13H5"/></svg><span class="cs-count" id="flagsCount" hidden></span></button><span class="members-count" id="onlineCount"></span></div>
         <div class="members-scroll" id="members"></div>
       </aside>
 
@@ -151,6 +151,15 @@
 
   <div class="modal-overlay hm-overlay" id="hmModal">
     <div class="hm-modal" role="dialog" aria-modal="true" aria-labelledby="hmTitle" id="hmBox"></div>
+  </div>
+
+  <div class="modal-overlay" id="flagsModal">
+    <div class="ol-panel modal flags-modal" role="dialog" aria-modal="true" aria-labelledby="flagsTitle">
+      <h2 class="ol-h2" id="flagsTitle">Flagged accounts</h2>
+      <p class="ol-sub">These accounts showed at least two warning signs. Check them before you ban anyone. Dismissing hides a flag for 7 days.</p>
+      <div class="flags-list" id="flagsList"></div>
+      <div class="modal-actions"><button class="ol-btn" id="flagsClose" type="button">Close</button></div>
+    </div>
   </div>
 
   <div class="modal-overlay" id="groupModal">
@@ -217,7 +226,7 @@
   <script src="j/88f7a4141d.js"></script>
 
   <script src="j/fcffa78e29.js"></script>
-  <script src="j/ae055923a1.js"></script>
+  <script src="j/8c0d33d813.js"></script>
   <script src="j/827fb75136.js"></script>
   <script type="module" src="j/125d1a1047.js"></script>
 </body>
