@@ -1570,3 +1570,4 @@ html.theme-vice body:not(.overlay) .chat-shell .casino-panel { background: trans
 body.overlay .chat-shell .cs-scrim { display: block; position: fixed; inset: 0; z-index: 45; background: rgba(0, 0, 0, 0.5); opacity: 0; pointer-events: none; transition: opacity 0.24s ease; }
 body.overlay .chat-shell.side-open .cs-scrim { opacity: 1; pointer-events: auto; }
 html body:not(.overlay) .chat-shell, html body .chat-shell { transition: --side-w 0.3s cubic-bezier(.32, .72, 0, 1), --mem-w 0.3s cubic-bezier(.32, .72, 0, 1), left 0.18s ease; }
+.pc-banner.is-loading, .pc-banner.has-img { background: #18181c; }
