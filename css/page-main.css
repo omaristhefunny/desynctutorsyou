@@ -78,7 +78,7 @@
       box-shadow: 0 0 0 1px transparent, 0 18px 42px -22px var(--accent-glow);
       transition: border-color 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
-    .search-bar:hover { border-color: var(--line-strong); }
+    .search-bar:hover { border-color: var(--line); }
     .search-bar:focus-within {
       border-color: var(--accent-line);
       background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
@@ -154,7 +154,7 @@
       cursor: pointer;
       transition: color 0.14s ease, border-color 0.14s ease;
     }
-    .more-links-btn:hover { color: var(--text); border-color: var(--accent-line); }
+    .more-links-btn:hover { color: var(--text); border-color: var(--line); }
 
     @media (max-width: 820px) {
       .more-links-btn { top: 12px; right: 12px; }

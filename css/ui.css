@@ -22,8 +22,8 @@
   --surface: #000000;
   --surface-raised: #000000;
   --surface-hover: #15161b;
-  --line: hsl(var(--acc-h) var(--acc-s) var(--acc-l) / 0.13);
-  --line-strong: hsl(var(--acc-h) var(--acc-s) var(--acc-l) / 0.26);
+  --line: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.26);
 
   --text: #ffffff;
   --text-dim: rgba(255, 255, 255, 0.62);
@@ -387,9 +387,9 @@ body.rail-open .ol-toggle svg { transform: rotate(0deg); }
 }
 .ol-input::placeholder { color: var(--text-faint); }
 .ol-input:focus {
-  border-color: var(--accent-line);
+  border-color: rgba(255, 255, 255, 0.3);
   background: rgba(0, 0, 0, 0.5);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
 }
 
 .ol-select {
@@ -412,7 +412,7 @@ body.rail-open .ol-toggle svg { transform: rotate(0deg); }
   -webkit-appearance: none;
   transition: border-color 0.14s ease, box-shadow 0.14s ease;
 }
-.ol-select:focus { border-color: var(--accent-line); box-shadow: 0 0 0 3px var(--accent-soft); }
+.ol-select:focus, .education-sort:focus { border-color: rgba(255, 255, 255, 0.3); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08); }
 .ol-select option { background: #0b0d14; color: var(--text); }
 
 .ol-switch {
