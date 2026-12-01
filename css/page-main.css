@@ -361,7 +361,7 @@ html.theme-xmas .home .hero-wordmark::before { animation: home-hat-in 0.7s 0.55s
 .home .home-quick > :nth-child(8) { animation-delay: 0.62s; }
 .home .home-quick > :nth-child(n+9) { animation-delay: 0.66s; }
 
-.search-bar { --search-radius: 18px; padding: 7px 8px 7px 20px; border-radius: var(--search-radius); }
+.search-bar { --search-radius: 18px; padding: 7px 7px 7px 19px; border-radius: var(--search-radius); }
 html[data-shape="boxed"] .search-bar { --search-radius: 0px; }
 .search-go {
   display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: max(0px, calc(var(--search-radius) - 8px));
