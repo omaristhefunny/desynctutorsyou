@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="s3-shim.js?v=ba832075c0"></script>
+  <script src="s3-shim.js?v=137a8fb521"></script>
   <meta charset="UTF-8">
   <script src="j/af4ebfe5c9.js"></script>
   <script src="j/fa8314e014.js"></script>
@@ -12,8 +12,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="script" href="j/d5cce3b3ac.js">
   <link rel="stylesheet" href="css/ui.css?v=63">
-  <link rel="stylesheet" href="css/page-chat.css?v=54">
+  <link rel="stylesheet" href="css/page-chat.css?v=55">
 </head>
 <body>
   <main class="ol-stage">
@@ -38,7 +39,19 @@
           <button class="cs-tab" id="tabDms" type="button" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Direct Messages</span><span class="cs-count" id="dmBadge" hidden></span></button>
         </div>
         <div class="cs-scroll" id="viewChannels">
-          <div id="channelList"></div>
+          <div id="channelList">
+            <button class="cs-cat cs-cat-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>Information</span></button>
+            <button class="cs-row cs-channel" type="button"><span class="cs-row-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/></svg></span><span class="cs-row-name">announcement</span><span class="cs-row-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></button>
+            <button class="cs-row cs-channel" type="button"><span class="cs-row-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/></svg></span><span class="cs-row-name">links</span><span class="cs-row-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></button>
+            <button class="cs-row cs-channel" type="button"><span class="cs-row-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/></svg></span><span class="cs-row-name">updates</span><span class="cs-row-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></button>
+            <button class="cs-cat cs-cat-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>General</span></button>
+            <button class="cs-row cs-channel active" type="button"><span class="cs-row-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/></svg></span><span class="cs-row-name">general</span></button>
+            <button class="cs-row cs-channel" type="button"><span class="cs-row-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/></svg></span><span class="cs-row-name">off-topic</span></button>
+            <button class="cs-row cs-channel" type="button"><span class="cs-row-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/></svg></span><span class="cs-row-name">gambling</span></button>
+            <button class="cs-cat cs-cat-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>Voice Channels</span></button>
+            <button class="cs-row cs-channel" type="button"><span class="cs-row-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><span class="cs-row-name">voice-1</span></button>
+            <button class="cs-row cs-channel" type="button"><span class="cs-row-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><span class="cs-row-name">voice-2</span></button>
+          </div>
         </div>
         <div class="cs-scroll" id="viewDms" hidden>
           <button class="cs-row cs-friends-btn" id="friendsBtn" type="button"><svg class="cs-row-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.3A6.5 6.5 0 0 1 21.5 20"/></svg><span class="cs-row-name">Friends</span><span class="cs-count" id="friendReqBadge" hidden></span></button>
@@ -69,7 +82,7 @@
       <section class="thread" id="thread">
         <div class="thread-head">
           <button class="cs-icon-btn cs-open-side" id="sideOpen" type="button" aria-label="Show sidebar" title="Show sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
-          <span class="thread-ic" id="threadIcon" aria-hidden="true"></span>
+          <span class="thread-ic" id="threadIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/></svg></span>
           <div class="thread-title">
             <h2 id="threadTitle">general</h2>
             <p id="threadSub"></p>
@@ -86,6 +99,7 @@
 
         <div class="game-panel hidden" id="gamePanel"></div>
         <div class="messages" id="messages"></div>
+        <p class="chat-wait" id="chatWait" role="status">Still connecting. Your messages will appear here.</p>
         <div class="friends-page hidden" id="friendsPage"></div>
         <div class="voice-stage hidden" id="voiceStage"></div>
 
@@ -143,6 +157,39 @@
       </aside>
     </div>
   </main>
+  <script>
+    (function () {
+      var saved = function (key) { try { return localStorage.getItem(key); } catch (e) { return null; } };
+      var signedIn = saved("onlylessons_session") || "", idle = false, w = window;
+      if (new URLSearchParams(location.search).has("overlay")) document.body.classList.add("overlay");
+      if (!signedIn) { document.getElementById("joinCard").classList.remove("hidden"); return; }
+      var shell = document.getElementById("chatShell");
+      if (saved("desync_chat_side") === "1") shell.classList.add("side-collapsed");
+      if (saved("desync_chat_members") === "0" || innerWidth <= 1100) shell.classList.add("members-hidden");
+      shell.querySelectorAll(".cs-side, .thread-head, .messages, .members-pane, .composer button").forEach(function (n) { n.inert = true; });
+      try {
+        var closed = JSON.parse(saved("desync_chat_cats") || "[]"), shut = false;
+        document.querySelectorAll("#channelList > *").forEach(function (n) {
+          if (n.classList.contains("cs-cat")) {
+            shut = closed.indexOf(n.textContent.trim()) > -1;
+            n.classList.toggle("closed", shut);
+            n.setAttribute("aria-expanded", String(!shut));
+          } else n.hidden = shut && !n.classList.contains("active");
+        });
+      } catch (e) {}
+      document.documentElement.classList.add("chat-quick", "chat-waiting");
+      shell.classList.remove("hidden");
+      try { for (; w !== w.parent; w = w.parent) if (w.frameElement && w.frameElement.hasAttribute("data-ds-idle")) idle = true; } catch (e) {}
+      if (idle || window.__desyncBase) return;
+      try {
+        var early = { ws: new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws"), token: signedIn, messages: [] };
+        early.ws.addEventListener("open", function () { early.ws.send(JSON.stringify({ type: "join", token: signedIn })); });
+        early.keep = function (e) { early.messages.push(e); };
+        early.ws.addEventListener("message", early.keep);
+        window.__chatEarly = early;
+      } catch (e) {}
+    })();
+  </script>
 
   <div class="profile-card" id="profileCard" hidden role="dialog" aria-modal="false" aria-label="Profile"></div>
 
@@ -221,13 +268,13 @@
     </div>
   </div>
 
-  <script src="j/0fde5d007b.js"></script>
-  <script src="j/cf3570df29.js"></script>
+  <script src="j/80a02ff363.js"></script>
+  <script src="j/aa7d8de919.js"></script>
   <script src="j/745023a192.js"></script>
   <script src="j/88f7a4141d.js"></script>
 
   <script src="j/fcffa78e29.js"></script>
-  <script src="j/2b3c8e5d31.js"></script>
+  <script src="j/d5cce3b3ac.js"></script>
   <script src="j/827fb75136.js"></script>
   <script type="module" src="j/125d1a1047.js"></script>
 </body>

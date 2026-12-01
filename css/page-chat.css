@@ -1590,3 +1590,12 @@ html body:not(.overlay) .chat-shell, html body .chat-shell { transition: --side-
 .flag-text strong { font-size: 14.5px; color: var(--text); overflow-wrap: anywhere; }
 .flag-acts { display: flex; gap: 6px; flex: none; }
 @media (max-width: 560px) { .flag-row { flex-wrap: wrap; } .flag-acts { width: 100%; padding-left: 44px; } }
+
+html.chat-quick body .chat-shell .cs-side > *, html.chat-quick body .chat-shell .thread-head, html.chat-quick body .chat-shell .messages,
+html.chat-quick body .chat-shell .composer, html.chat-quick body .chat-shell .members-pane > * { animation: none !important; }
+html.chat-waiting .chat-shell, html.chat-waiting .chat-shell .cs-side, html.chat-waiting .chat-shell .members-pane { transition: none; }
+html.chat-waiting #status, html.chat-waiting .cs-me { visibility: hidden; }
+.cs-row[hidden] { display: none; }
+.chat-wait { display: none; }
+html.chat-waiting .chat-wait { display: block; flex: none; margin: 0 16px 10px; color: var(--text-dim); font-size: 13px; opacity: 0; animation: chat-wait-in 0.2s 4s ease-out forwards; }
+@keyframes chat-wait-in { to { opacity: 1; } }
