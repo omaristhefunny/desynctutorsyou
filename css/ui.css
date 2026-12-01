@@ -812,65 +812,32 @@ html body .af-otp.af-invalid .af-otp-box { border-color: #ff4d4f !important; box
 @keyframes ds-rise { from { opacity: 0; transform: translateY(24px) scale(0.97); filter: blur(12px); } }
 @keyframes ds-title { from { opacity: 0; transform: translateY(18px); filter: blur(10px); letter-spacing: 0.05em; } }
 @keyframes ds-pop { from { opacity: 0; transform: translateY(16px) scale(0.9); } }
-@keyframes ds-side { from { opacity: 0; transform: translateX(-16px); filter: blur(6px); } }
 
 .ol-stage.settings-page > *,
 .ol-stage.music > *,
 .page-container.ol-stage > *,
 .education-shell > * { animation: none; }
 
-.settings-page .ol-page-head h1,
-.settings-page .ol-page-head .ol-h1,
-.acct-hero,
-.education-head-top,
-.music-head { animation: ds-title 0.8s cubic-bezier(.16,1,.3,1) backwards; }
+.education-head-top { animation: ds-title 0.8s cubic-bezier(.16,1,.3,1) backwards; }
 
-.settings-nav,
-.acct-side,
-.lib-side { animation: ds-side 0.7s 0.1s cubic-bezier(.16,1,.3,1) backwards; }
-.settings-nav > *,
-.acct-nav > *,
-.lib-nav > * { animation: ds-side 0.55s cubic-bezier(.16,1,.3,1) backwards; }
-.settings-nav > :nth-child(1), .acct-nav > :nth-child(1), .lib-nav > :nth-child(1) { animation-delay: 0.16s; }
-.settings-nav > :nth-child(2), .acct-nav > :nth-child(2), .lib-nav > :nth-child(2) { animation-delay: 0.2s; }
-.settings-nav > :nth-child(3), .acct-nav > :nth-child(3), .lib-nav > :nth-child(3) { animation-delay: 0.24s; }
-.settings-nav > :nth-child(4), .acct-nav > :nth-child(4), .lib-nav > :nth-child(4) { animation-delay: 0.28s; }
-.settings-nav > :nth-child(5), .acct-nav > :nth-child(5), .lib-nav > :nth-child(5) { animation-delay: 0.32s; }
-.settings-nav > :nth-child(n+6), .acct-nav > :nth-child(n+6), .lib-nav > :nth-child(n+6) { animation-delay: 0.36s; }
-
-.settings-section,
-.acct-panel,
-.lib-section,
 .education-tools,
 .education-section { animation: ds-rise 0.8s cubic-bezier(.16,1,.3,1) backwards; }
-.settings-section:nth-child(1), .acct-panel:nth-of-type(1), .lib-section:nth-child(1) { animation-delay: 0.14s; }
-.settings-section:nth-child(2), .acct-panel:nth-of-type(2), .lib-section:nth-child(2) { animation-delay: 0.22s; }
-.settings-section:nth-child(3), .acct-panel:nth-of-type(3), .lib-section:nth-child(3) { animation-delay: 0.3s; }
-.settings-section:nth-child(n+4), .acct-panel:nth-of-type(n+4), .lib-section:nth-child(n+4) { animation-delay: 0.36s; }
 .education-tools { animation-delay: 0.1s; }
 .education-section { animation-delay: 0.18s; }
 
-.acct-card,
-.lib-card,
 .game-card { animation: ds-pop 0.6s cubic-bezier(.34,1.5,.64,1) backwards; }
-.acct-card:nth-child(1), .lib-card:nth-child(1), .game-card:nth-child(1) { animation-delay: 0.22s; }
-.acct-card:nth-child(2), .lib-card:nth-child(2), .game-card:nth-child(2) { animation-delay: 0.25s; }
-.acct-card:nth-child(3), .lib-card:nth-child(3), .game-card:nth-child(3) { animation-delay: 0.28s; }
-.acct-card:nth-child(4), .lib-card:nth-child(4), .game-card:nth-child(4) { animation-delay: 0.31s; }
-.acct-card:nth-child(5), .lib-card:nth-child(5), .game-card:nth-child(5) { animation-delay: 0.34s; }
-.acct-card:nth-child(6), .lib-card:nth-child(6), .game-card:nth-child(6) { animation-delay: 0.37s; }
-.lib-card:nth-child(7), .game-card:nth-child(7) { animation-delay: 0.4s; }
-.lib-card:nth-child(8), .game-card:nth-child(8) { animation-delay: 0.43s; }
-.lib-card:nth-child(9), .game-card:nth-child(9) { animation-delay: 0.46s; }
-.lib-card:nth-child(10), .game-card:nth-child(10) { animation-delay: 0.49s; }
-.lib-card:nth-child(n+11), .game-card:nth-child(n+11) { animation-delay: 0.52s; }
-.settings-section .ol-box { animation: ds-pop 0.6s cubic-bezier(.34,1.4,.64,1) backwards; animation-delay: inherit; }
-.ol-stage.settings-page > .settings-nav,
-.ol-stage.music .lib-side,
-.page-container.ol-stage .acct-side { animation: ds-side 0.7s 0.1s cubic-bezier(.16,1,.3,1) backwards; }
-.ol-stage.settings-page > .ol-page-head,
-.ol-stage.music .music-head { animation: ds-title 0.8s cubic-bezier(.16,1,.3,1) backwards; }
-html.ds-settled :is(.settings-section, .settings-section .ol-box, .settings-nav, .settings-nav > *, .settings-page .ol-page-head, .settings-page .ol-page-head h1, .acct-panel, .acct-card, .acct-hero, .acct-side, .acct-nav > *, .lib-section, .lib-card, .lib-side, .lib-nav > *, .music-head, .education-tools, .education-section, .education-head-top, .game-card) { animation: none !important; }
+.game-card:nth-child(1) { animation-delay: 0.22s; }
+.game-card:nth-child(2) { animation-delay: 0.25s; }
+.game-card:nth-child(3) { animation-delay: 0.28s; }
+.game-card:nth-child(4) { animation-delay: 0.31s; }
+.game-card:nth-child(5) { animation-delay: 0.34s; }
+.game-card:nth-child(6) { animation-delay: 0.37s; }
+.game-card:nth-child(7) { animation-delay: 0.4s; }
+.game-card:nth-child(8) { animation-delay: 0.43s; }
+.game-card:nth-child(9) { animation-delay: 0.46s; }
+.game-card:nth-child(10) { animation-delay: 0.49s; }
+.game-card:nth-child(n+11) { animation-delay: 0.52s; }
+html.ds-settled :is(.education-tools, .education-section, .education-head-top, .game-card) { animation: none !important; }
 
 @media (hover: none) and (pointer: coarse) {
   input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"]),

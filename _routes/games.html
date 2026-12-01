@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="s3-shim.js?v=137a8fb521"></script>
+  <script src="s3-shim.js?v=66054df79e"></script>
   <meta charset="UTF-8">
   <script>try{if(window.parent===window||window.parent!==window.top||!window.top.olParticles)window.__dsOwnBg=1}catch(e){window.__dsOwnBg=1}</script>
 
@@ -16,28 +16,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/ui.css?v=63">
+  <link rel="stylesheet" href="css/ui.css?v=64">
 
-  <link rel="stylesheet" href="css/education.css?v=11">
-  <link rel="stylesheet" href="css/education-enhanced.css?v=8">
+  <link rel="stylesheet" href="css/education.css?v=12">
+  <link rel="stylesheet" href="css/education-enhanced.css?v=9">
 </head>
 <body>
-  <main class="ol-stage">
+  <main class="ol-stage edu-library">
     <div class="education-head">
       <div class="education-head-top">
         <div>
           <h1 class="ol-h1">Education</h1>
         </div>
-        <div class="per-row" id="perRow" role="group" aria-label="Items per row">
-          <span class="per-row-label">Per row</span>
-          <button type="button" data-cols="5" aria-pressed="false">5</button>
-          <button type="button" data-cols="6" aria-pressed="false">6</button>
-          <button type="button" data-cols="7" aria-pressed="false">7</button>
-          <button type="button" data-cols="8" aria-pressed="false">8</button>
-        </div>
       </div>
-
-      <div class="provider-tabs" id="providerTabs" role="tablist" aria-label="Game providers"></div>
 
       <div class="education-tools">
         <div class="education-search">
@@ -46,31 +37,24 @@
           </svg>
           <input type="text" class="ol-input" id="searchBar" placeholder="Search education" autocomplete="off" aria-label="Search education">
         </div>
-        <select class="education-sort" id="sortBy" aria-label="Sort education">
-          <option value="name">A–Z</option>
-          <option value="id">Newest</option>
-        </select>
-        <span class="education-count" id="educationCount"></span>
+        <div class="edu-pick" id="providerPick">
+          <button type="button" class="edu-pick-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="providerPickMenu" data-label="Provider"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="edu-pick-menu" id="providerPickMenu" role="listbox" aria-label="Provider" hidden></div>
+        </div>
+        <span class="education-count" id="educationCount" aria-live="polite"></span>
       </div>
+
+      <div class="provider-tabs edu-cats" id="catChips" role="group" aria-label="Categories" hidden></div>
     </div>
 
-    <section class="education-section popular" id="popSection" hidden aria-label="Popular education">
-      <div class="popular-head">
-        <h2>Popular education</h2>
-      </div>
-      <div class="popular-viewport">
-        <div class="popular-track" id="popTrack"></div>
-      </div>
-    </section>
-
-    <section class="education-section" id="favSection" hidden>
-      <h2>Favorites <span id="favCount"></span></h2>
-      <div class="education-grid" id="favGrid"></div>
-    </section>
+    <div class="edu-top" id="topSection">
+      <h2 id="allHeading" hidden>All</h2>
+      <div class="education-grid" id="topGrid"></div>
+    </div>
 
     <section class="education-section">
-      <h2 id="allHeading">All education</h2>
       <div class="education-grid" id="allGrid"></div>
+      <div id="gridEnd" aria-hidden="true"></div>
       <div class="education-status" id="status">Loading education…</div>
     </section>
   </main>
@@ -102,13 +86,13 @@
       sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock"></iframe>
   </div>
 
-  <script src="j/80a02ff363.js"></script>
-  <script src="j/aa7d8de919.js"></script>
+  <script src="j/9fdcba0056.js"></script>
+  <script src="j/273980773b.js"></script>
   <script src="j/745023a192.js"></script>
   <script src="j/88f7a4141d.js"></script>
 
   <script src="j/4b34765455.js"></script>
-  <script src="j/63d2ba81cb.js"></script>
+  <script src="j/701c9c0949.js"></script>
   <script src="j/ab376523f0.js"></script>
   <script src="j/827fb75136.js"></script>
   <script type="module" src="j/125d1a1047.js"></script>

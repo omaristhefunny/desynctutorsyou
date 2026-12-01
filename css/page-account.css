@@ -538,7 +538,6 @@
 }
 
 /* Log in / sign up form shown on the page when signed out: big and centred */
-@keyframes acct-auth-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
 .not-logged-in {
   display: grid; place-items: center;
   min-height: calc(100vh - 140px); min-height: calc(100dvh - 140px);
@@ -550,14 +549,12 @@
   border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius-lg);
   background: rgba(0, 0, 0, 0.55);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
-  animation: acct-auth-in 0.32s cubic-bezier(0.28, 0.11, 0.32, 1) both;
 }
 .account-auth .af-otp-box { min-height: 60px; border-radius: var(--radius); }
 @media (max-width: 520px) {
   .not-logged-in { min-height: calc(100dvh - 180px); padding: 12px 0; }
   .not-logged-in .account-auth { padding: 34px 22px 30px; }
 }
-@media (prefers-reduced-motion: reduce) { .account-auth { animation: none; } }
 
 /* Signed out: the login box is pinned in the middle and the page doesn't scroll */
 body:has(#notLoggedIn:not([style*="none"])) { overflow: hidden; }

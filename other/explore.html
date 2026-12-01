@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="../s3-shim.js?v=66054df79e"></script>
+  <meta charset="UTF-8">
+
+  <script src="../j/af4ebfe5c9.js"></script>
+  <script src="../j/fa8314e014.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fun Facts and Things to Explore | desync</title>
+  <meta name="description" content="Read a few fun facts about animals, space, food, history and games, then explore desync.">
+  <meta name="robots" content="noindex">
+
+  <link rel="stylesheet" href="../css/ui.css?v=64">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/page-404.css?v=5">
+  <link rel="stylesheet" href="../css/page-explore.css?v=1">
+</head>
+<body>
+  <div class="nf-bg" aria-hidden="true"></div>
+
+  <main class="nf ex">
+    <h1>Fun facts</h1>
+    <div class="nf-actions">
+      <button type="button" class="ol-btn ol-btn-primary nf-btn" id="nfBack">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        Go back
+      </button>
+      <button type="button" class="ol-btn nf-btn" data-go="/m">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>
+        Home
+      </button>
+    </div>
+
+    <div class="ex-text">
+      <p>This address doesn't have its own page, so here are some fun facts instead. When you're done, use the buttons to go back or explore desync.</p>
+      <section>
+        <h2>Animals</h2>
+        <p>An octopus has three hearts and blue blood. Its blood is blue because it uses a copper-rich protein to carry oxygen. Butterflies can taste with their feet, which helps them find the right plants for their eggs. Wombats make cube-shaped droppings. When sea otters rest, they sometimes wrap themselves in kelp so they don't drift away.</p>
+      </section>
+      <section>
+        <h2>Space</h2>
+        <p>Venus takes about 243 Earth days to spin once, but only about 225 to travel around the Sun. That means one full spin takes longer than its year. Sunlight takes a little over eight minutes to reach Earth, so you always see the Sun as it was a short time ago. Footprints on the Moon can last a very long time because there's no wind or rain to wear them away.</p>
+      </section>
+      <section>
+        <h2>Food</h2>
+        <p>In botany, a banana is a berry, but a strawberry isn't. The small “seeds” on the outside of a strawberry are actually fruits, and each has a seed inside. Honey can last for years when it's sealed and stored well. It has little water and is naturally acidic, which makes it hard for many microbes to grow.</p>
+      </section>
+      <section>
+        <h2>History and places</h2>
+        <p>People were teaching at Oxford by 1096. That was more than 200 years before the traditional founding date of the Aztec capital, Tenochtitlan, in 1325. The Anglo-Zanzibar War of 1896 lasted less than an hour and is often called the shortest war in history. The unicorn is Scotland's national animal. The Eiffel Tower can grow slightly taller on hot days because its iron expands.</p>
+      </section>
+      <section>
+        <h2>Games and words</h2>
+        <p>In 1993, a cosmonaut took a Game Boy and Tetris into space. On a standard QWERTY keyboard, you can spell “typewriter” using only the top row of letters. A regular six-sided die also has a pattern: the numbers on opposite sides always add up to seven.</p>
+      </section>
+      <p>Which one surprised you most? Share your favorite with a friend, or choose a page below to keep exploring.</p>
+    </div>
+
+    <nav class="nf-links" aria-label="Pages to explore">
+      <button type="button" data-go="/games">Games</button>
+      <button type="button" data-go="/music">Music</button>
+      <button type="button" data-go="/movies">Movies</button>
+      <button type="button" data-go="/ai">AI</button>
+      <button type="button" data-go="/chat">Chat</button>
+      <button type="button" data-go="/terms">Terms</button>
+      <button type="button" data-go="/privacy">Privacy</button>
+    </nav>
+  </main>
+
+  <script>
+    (function () {
+      function go(p) { location.href = (window.__desyncBase || "/") + p.replace(/^\//, ""); }
+      document.querySelectorAll("[data-go]").forEach(function (b) {
+        b.addEventListener("click", function () { go(b.getAttribute("data-go")); });
+      });
+      document.getElementById("nfBack").addEventListener("click", function () {
+        if (history.length > 1) history.back();
+        else go("/m");
+      });
+    })();
+  </script>
+
+  <script src="../j/273980773b.js"></script>
+  <script src="../j/745023a192.js"></script>
+
+  <script type="module" src="../j/125d1a1047.js"></script>
+</body>
+</html>
