@@ -831,3 +831,17 @@ body.rail-open .not-logged-in { left: var(--rail-open); }
 
 .acct-who #avatarContainer { flex: none; width: 56px; height: 56px; }
 .acct-who .profile-avatar { display: block; box-sizing: border-box; }
+
+@media (max-width: 820px) {
+  .acct-row .acct-row-text, .acct-row .acct-inline { flex: none; }
+}
+@media (min-width: 821px) and (max-width: 1260px) {
+  .page-container:has(#accountContent[style*="block"]) { padding-left: calc(var(--rail-w) + 12px); }
+}
+@media (min-width: 821px) and (max-width: 1560px) {
+  body.rail-open .page-container:has(#accountContent[style*="block"]) { padding-left: calc(var(--rail-w-open) + 12px); }
+}
+@media (min-width: 821px) {
+  .page-container:has(#accountContent[style*="block"]) { height: 100dvh; }
+  .acct-app { height: calc(100dvh - 48px); }
+}

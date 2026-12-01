@@ -1038,7 +1038,7 @@
 
 .cs-scrim { display: none; }
 
-@media (min-width: 861px) {
+@media (min-width: 821px) {
   body:not(.overlay) .ol-stage:has(> .chat-shell:not(.hidden)) { padding: 0; }
   body:not(.overlay) .chat-shell {
     position: fixed;
@@ -1053,8 +1053,9 @@
   body.rail-open:not(.overlay) .chat-shell { left: calc(var(--rail-w-open) + 12px); }
   body:not(.overlay) .chat-shell { animation: none; transform: none; }
 }
-@media (min-width: 861px) and (max-width: 1100px) {
+@media (min-width: 821px) and (max-width: 1100px) {
   .chat-shell { --side-w: 220px; --mem-w: 0px; }
+  .chat-shell .cs-side > * { min-width: 204px; }
   .chat-shell.side-collapsed { --side-w: 0px; }
   .chat-shell .members-pane { visibility: hidden; }
   .chat-shell:not(.members-hidden) .members-pane {
@@ -1063,7 +1064,7 @@
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 820px) {
   .ol-stage:has(> .chat-shell:not(.hidden)) { padding: 0; }
   .chat-shell {
     position: fixed;
@@ -1119,7 +1120,7 @@ body.overlay .join-card { margin-top: 8vh; }
 @keyframes cs-side-in { from { opacity: 0; transform: translateX(-14px); } }
 @keyframes cs-rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes chat-msg-new { from { opacity: 0; transform: translateY(6px); } }
-@media (min-width: 861px) {
+@media (min-width: 821px) {
   body:not(.overlay) .chat-shell .cs-side > * { animation: cs-side-in 0.6s cubic-bezier(.16, 1, .3, 1) backwards; }
   body:not(.overlay) .chat-shell .cs-side > :nth-child(2) { animation-delay: 0.05s; }
   body:not(.overlay) .chat-shell .cs-side > :nth-child(3) { animation-delay: 0.1s; }
@@ -1141,7 +1142,7 @@ html.ds-settled .chat-shell .composer, html.ds-settled .chat-shell .members-pane
 
 html body:not(.overlay) .chat-shell .casino-panel,
 html.theme-vice body:not(.overlay) .chat-shell .casino-panel { background: transparent; border: 0; }
-@media (min-width: 861px) {
+@media (min-width: 821px) {
   html body:not(.overlay) .chat-shell .cs-side,
   html body:not(.overlay) .chat-shell .members-pane { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; border: 0; }
 }
@@ -1268,7 +1269,7 @@ html.theme-vice body:not(.overlay) .chat-shell .casino-panel { background: trans
 .hm-result.won { color: #86efac; }
 .hm-result.lost { color: var(--text-dim); }
 .hm-foot { display: flex; justify-content: flex-end; margin-top: 16px; }
-@media (max-width: 860px) {
+@media (max-width: 820px) {
   .cmd-menu { left: 10px; right: 10px; bottom: 66px; }
   .cmd-desc { display: none; }
   .hm-stage { flex-direction: column; align-items: flex-start; }
@@ -1520,7 +1521,7 @@ html.theme-vice body:not(.overlay) .chat-shell .casino-panel { background: trans
 .mp-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; }
 .mp-artist { color: var(--text-faint); }
 .mp-empty { padding: 20px 12px; color: var(--text-faint); font-size: 13.5px; }
-@media (max-width: 860px) {
+@media (max-width: 820px) {
   .music-picker { left: 10px; right: 10px; bottom: 66px; }
 }
 .bg-modal { width: min(720px, calc(100vw - 16px)); max-height: calc(100vh - 16px); padding: 16px 18px 18px; }
@@ -1546,7 +1547,7 @@ html.theme-vice body:not(.overlay) .chat-shell .casino-panel { background: trans
 .chat-shell.side-collapsed .cs-side > * { opacity: 0; transform: translateX(-14px); pointer-events: none; }
 .chat-shell.members-hidden .members-pane > * { opacity: 0; transform: translateX(14px); pointer-events: none; }
 .cs-open-side { transition: opacity 0.2s ease; }
-@media (min-width: 861px) and (max-width: 1100px) {
+@media (min-width: 821px) and (max-width: 1100px) {
   .chat-shell .members-pane {
     position: absolute; top: 56px; right: 0; bottom: 0; width: 244px; z-index: 30;
     visibility: visible; background: #0b0b0d; box-shadow: -12px 0 30px rgba(0, 0, 0, 0.45);
@@ -1555,7 +1556,7 @@ html.theme-vice body:not(.overlay) .chat-shell .casino-panel { background: trans
   .chat-shell.members-hidden .members-pane { transform: translateX(105%); box-shadow: none; }
   .chat-shell.members-hidden .members-pane > * { opacity: 1; transform: none; }
 }
-@media (max-width: 860px) {
+@media (max-width: 820px) {
   .chat-shell .members-pane, .chat-shell:not(.members-hidden) .members-pane {
     display: flex; position: fixed; top: 56px; right: 0; bottom: 84px; width: min(280px, 86vw); z-index: 40;
     visibility: visible; background: #0b0b0d; box-shadow: -12px 0 30px rgba(0, 0, 0, 0.5);
