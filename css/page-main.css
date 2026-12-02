@@ -325,6 +325,13 @@ html:root body .hero-wordmark, html:root body .hero-logo.hero-wordmark { filter:
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
+.home-quick-btn:hover .home-quick-label, .home-quick-btn:focus-visible .home-quick-label {
+  width: auto; height: auto; margin: 0; overflow: visible; clip: auto; max-width: none;
+  top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  padding: 4px 8px; border: 1px solid var(--line, rgba(255, 255, 255, 0.11)); border-radius: 6px;
+  background: var(--surface-raised, #15171f); color: var(--text, #fff);
+  font-size: 12px; font-weight: 500; line-height: 1.3; z-index: 5; pointer-events: none;
+}
 .home-quick-btn { position: relative; gap: 0; }
 .home-quick-sep { margin-top: 0; }
 .home-quick { align-items: center; }

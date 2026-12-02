@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="s3-shim.js?v=66054df79e"></script>
+  <script src="s3-shim.js?v=26a1da4752"></script>
   <meta charset="UTF-8">
-  <script src="j/af4ebfe5c9.js"></script>
+  <script src="j/14ab8841cc.js"></script>
   <script src="j/fa8314e014.js"></script>
   <script src="j/7671197a25.js"></script>
   <title>Settings | desync</title>
@@ -13,8 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/ui.css?v=64">
-  <link rel="stylesheet" href="css/page-settings.css?v=11">
+  <link rel="preload" href="fonts/core-fonts.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/ui.css?v=65">
+  <link rel="stylesheet" href="css/page-settings.css?v=12">
 </head>
 <body>
 
@@ -117,7 +118,7 @@
               <div class="ol-box">
                 <div class="ol-box-head">
                   <div class="ol-box-eyebrow">Privacy</div>
-                  <div class="ol-box-title">Tab appearance</div>
+                  <div class="ol-box-title" id="tabLookTitle"><span class="core-text">Gno nccrnenapr</span></div>
                   <p class="ol-box-desc">
                     Make this browser tab show another site's name and icon, so it
                     blends in with your other tabs. Only the tab changes; desync works the same.
@@ -130,7 +131,7 @@
                       <div class="ol-row-desc">Applies right away, and is saved to your account when you're logged in.</div>
                     </div>
                     <div class="ol-row-control">
-                      <div class="look-options" id="tabLookOptions" role="radiogroup" aria-label="Tab appearance"></div>
+                      <div class="look-options" id="tabLookOptions" role="radiogroup" aria-labelledby="tabLookTitle"></div>
                     </div>
                   </div>
                 </div>
@@ -182,7 +183,7 @@
                   <div class="ol-row">
                     <div class="ol-row-main">
                       <div class="ol-row-label">Engine</div>
-                      <div class="ol-row-desc">Auto uses Engine B for TikTok and Engine A for everything else.</div>
+                      <div class="ol-row-desc">Auto uses Engine B for <span class="core-text">GvxGbx</span> and Engine A for everything else.</div>
                     </div>
                     <div class="ol-row-control">
                       <select class="ol-select" id="proxyEngineSelect" aria-label="Web engine">
@@ -194,14 +195,14 @@
                   </div>
                   <div class="ol-row">
                     <div class="ol-row-main">
-                      <div class="ol-row-label">Connection</div>
-                      <div class="ol-row-desc">Wisp is the default tunnel. Bare sends every site through the bare server instead &mdash; try it if a site won't load over Wisp. (Uses Engine A.)</div>
+                      <div class="ol-row-label" id="transportLabel">Connection</div>
+                      <div class="ol-row-desc"><span class="core-text">Jvfc</span> is the default tunnel. <span class="core-text">Oner</span> sends every site through the <span class="core-text">oner</span> server instead &mdash; try it if a site won't load over <span class="core-text">Jvfc</span>. (Uses Engine A.)</div>
                     </div>
                     <div class="ol-row-control">
-                      <select class="ol-select" id="proxyTransportSelect" aria-label="Web connection">
-                        <option value="wisp">Wisp (recommended)</option>
-                        <option value="bare">Bare</option>
-                      </select>
+                      <div class="look-options transport-options" id="proxyTransportOptions" role="radiogroup" aria-labelledby="transportLabel">
+                        <button type="button" class="look-option" role="radio" aria-checked="false" data-transport="wisp" data-label="Jvfc"><span><span class="core-text">Jvfc</span> (recommended)</span></button>
+                        <button type="button" class="look-option" role="radio" aria-checked="false" data-transport="bare" data-label="Oner"><span class="core-text">Oner</span></button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -509,8 +510,8 @@
   <script src="j/273980773b.js"></script>
   <script src="j/9861947e93.js"></script>
   <script src="j/8f2c632c14.js"></script>
-  <script src="j/7642f86d0c.js"></script>
-  <script src="j/b3b92d7209.js"></script>
+  <script src="j/e09c787276.js"></script>
+  <script src="j/2ab75e7869.js"></script>
   <script src="j/745023a192.js"></script>
   <script src="j/88f7a4141d.js"></script>
   <script src="j/827fb75136.js"></script>

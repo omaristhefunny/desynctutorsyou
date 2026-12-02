@@ -2,6 +2,9 @@
 @font-face { font-family: "OpenRunde"; src: url("../fonts/open-runde/OpenRunde-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: "OpenRunde"; src: url("../fonts/open-runde/OpenRunde-Semibold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
 @font-face { font-family: "OpenRunde"; src: url("../fonts/open-runde/OpenRunde-Bold.woff2") format("woff2"); font-weight: 700 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "core-fonts"; src: url("../fonts/core-fonts.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: block; }
+.core-text { font-family: "core-fonts", "OpenRunde", -apple-system, BlinkMacSystemFont, sans-serif; }
+.core-ph::placeholder { font-family: "core-fonts", "OpenRunde", -apple-system, BlinkMacSystemFont, sans-serif; }
 :root {
   --acc-h: 0;
   --acc-s: 0%;
