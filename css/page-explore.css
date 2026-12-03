@@ -1,13 +1,1 @@
-.ex { justify-content: flex-start; padding: clamp(32px, 7vh, 72px) 20px 56px; text-align: left; }
-.ex > * { width: min(680px, 100%); }
-.ex h1 { font-family: "Lexend", "OpenRunde", sans-serif; font-size: clamp(30px, 6vw, 44px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
-.ex-text { margin-top: 14px; color: var(--text-dim); font-size: 16px; line-height: 1.65; overflow-wrap: break-word; }
-.ex-text h2 { margin-top: 26px; color: var(--text); font-size: 18px; line-height: 1.35; letter-spacing: -0.01em; }
-.ex-text p + p { margin-top: 18px; }
-.ex-text h2 + p { margin-top: 6px; }
-.ex-text section + p { margin-top: 26px; }
-.ex .nf-actions, .ex .nf-links { justify-content: flex-start; }
-.ex .nf-actions { margin-top: 22px; }
-.ex .nf-links { gap: 8px; margin-top: 22px; }
-.ex .nf-links button { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
-@media (max-width: 820px) { .ex { padding-bottom: 120px; } }
+.ex{justify-content:flex-start;padding:clamp(32px,7vh,72px) 20px 56px;text-align:left}.ex>*{width:min(680px,100%)}.ex h1{font-family:Lexend,OpenRunde,sans-serif;font-size:clamp(30px,6vw,44px);font-weight:700;line-height:1.15;letter-spacing:-.02em}.ex-text{margin-top:14px;color:var(--text-dim);font-size:16px;line-height:1.65;overflow-wrap:break-word}.ex-text h2{margin-top:26px;color:var(--text);font-size:18px;line-height:1.35;letter-spacing:-.01em}.ex-text p+p{margin-top:18px}.ex-text h2+p{margin-top:6px}.ex-text section+p{margin-top:26px}.ex .nf-actions,.ex .nf-links{justify-content:flex-start}.ex .nf-actions{margin-top:22px}.ex .nf-links{gap:8px;margin-top:22px}.ex .nf-links button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:var(--radius-sm)}@media (max-width: 820px){.ex{padding-bottom:120px}}
