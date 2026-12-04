@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="s3-shim.js?v=d058541758"></script>
+  <meta charset="UTF-8">
+  <title>Desync — Shop</title>
+  <script>(function(){var q=location.search;if(/[?&]in=chat(?:&|$)/.test(q)){document.documentElement.classList.add("in-chat");return;}if(typeof window.__desyncBase==="string")return;try{sessionStorage.setItem("desync_open_shop",q||"?");}catch(e){}try{if(window.top!==window&&window.top.desyncNav){window.top.desyncNav("/c",true);return;}}catch(e){}location.replace("/c?shop=1"+(q?"&"+q.slice(1):""));})();</script>
+  <script src="j/c63f0d8e5a.js"></script>
+  <script src="j/fa8314e014.js"></script>
+  <script src="j/7671197a25.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="css/ui.css?v=20261204">
+  <link rel="stylesheet" href="css/cosmetics.css?v=20261204">
+  <link rel="stylesheet" href="css/page-shop.css?v=20261204">
+</head>
+<body>
+  <div class="page-container ol-stage" id="pageContent">
+    <main class="shop" id="shop">
+      <header class="shop-top">
+        <h1>Shop</h1>
+        <p>Earn coins by chatting and hanging out in chat. Spend them on frames, fonts and themes.</p>
+      </header>
+
+      <div class="shop-note" id="shopNote" hidden></div>
+
+      <div class="shop-signin" id="shopSignin" hidden>
+        <p>Sign in to see your coins and buy things.</p>
+        <a class="ol-btn ol-btn-primary" href="account">Sign in</a>
+      </div>
+
+      <section class="shop-hero" id="shopHero" hidden>
+        <div class="shop-wallet" id="shopWallet" role="group" aria-label="Your coins">
+          <div class="shop-wallet-head">
+            <span class="shop-wallet-label">Your coins</span>
+            <div class="shop-balance" aria-live="polite"><span class="coin coin-lg" aria-hidden="true"></span><strong id="shopCoins">0</strong></div>
+          </div>
+          <div class="shop-earn">
+            <div class="shop-earn-head"><span>Earned today</span><span id="shopEarnCount">0 / 30</span></div>
+            <div class="shop-earn-bar"><span id="shopEarnFill"></span></div>
+            <p class="shop-earn-note" id="shopEarnNote" hidden></p>
+          </div>
+          <div class="shop-wallet-btns">
+            <button type="button" class="ol-btn" id="shopHistoryBtn">History</button>
+            <button type="button" class="ol-btn ol-btn-primary" id="shopGet">Get coins</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="shop-bar" id="shopBar" hidden>
+        <nav class="shop-tabs" id="shopTabs" role="tablist" aria-label="Shop sections"></nav>
+        <div class="shop-filters">
+          <div class="shop-pick" id="shopShow">
+            <button type="button" class="shop-pick-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="shopShowMenu" data-label="Show"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="shop-pick-menu" id="shopShowMenu" role="listbox" aria-label="Show" hidden></div>
+          </div>
+          <div class="shop-pick" id="shopSort">
+            <button type="button" class="shop-pick-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="shopSortMenu" data-label="Sort"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div class="shop-pick-menu" id="shopSortMenu" role="listbox" aria-label="Sort" hidden></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="shopSections"></div>
+    </main>
+  </div>
+
+  <dialog class="shop-modal" id="shopItemModal" aria-label="Item details"></dialog>
+
+  <dialog class="shop-modal" id="shopCoinsModal" aria-labelledby="shopCoinsTitle">
+    <div class="shop-modal-box shop-coins-box">
+      <div class="shop-modal-head">
+        <h2 id="shopCoinsTitle">Get coins</h2>
+        <button type="button" class="shop-x" data-close aria-label="Close">&times;</button>
+      </div>
+      <div id="shopPacks"><div class="shop-pack-list" id="shopPackList"></div></div>
+      <p class="shop-fine">Payments go through Stripe. Coins have no cash value and can't be traded or refunded, except where the law requires it. If you're under 18, ask a parent first. See the <a href="terms">Terms</a>.</p>
+    </div>
+  </dialog>
+
+  <dialog class="shop-modal" id="shopHistoryModal" aria-labelledby="shopHistoryTitle">
+    <div class="shop-modal-box shop-history-box">
+      <div class="shop-modal-head">
+        <h2 id="shopHistoryTitle">Coin history</h2>
+        <button type="button" class="shop-x" data-close aria-label="Close">&times;</button>
+      </div>
+      <ul class="shop-history-list" id="shopHistoryList"></ul>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="j/649c0fc82c.js"></script>
+  <script src="j/745023a192.js"></script>
+  <script src="j/e09c787276.js"></script>
+  <script src="j/0c14dfca7b.js"></script>
+  <script src="j/c013d94ae7.js"></script>
+  <script src="j/88f7a4141d.js"></script>
+  <script src="j/827fb75136.js"></script>
+</body>
+</html>

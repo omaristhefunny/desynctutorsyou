@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="s3-shim.js?v=cf7e951631"></script>
+  <script src="s3-shim.js?v=d058541758"></script>
   <meta charset="UTF-8">
   <title>Desync — Account</title>
   <link rel="icon" href="images/tab/desync.png" type="image/png">
-  <script src="j/8f2770ccf0.js"></script>
+  <script src="j/c63f0d8e5a.js"></script>
   <script src="j/fa8314e014.js"></script>
   <script src="j/7671197a25.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,9 +13,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/page-account.css?v=35">
+  <link rel="stylesheet" href="css/page-account.css?v=20261204">
+  <link rel="stylesheet" href="css/cosmetics.css?v=20261204">
   <link rel="preload" href="fonts/core-fonts.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="css/ui.css?v=65">
+  <link rel="stylesheet" href="css/ui.css?v=20261204">
 </head>
 <body>
 
@@ -37,7 +38,7 @@
           <nav class="acct-nav" aria-label="Account sections">
             <a href="#profile" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile</span></a>
             <a href="#email" data-tab="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></a>
-            <a href="#ai" data-tab="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span>AI usage</span></a>
+            <a href="#ai" data-tab="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="8.5" width="15" height="11" rx="3.2"/><path d="M12 8.5V4.5h2.6"/><path d="M9.6 13v1.6M14.4 13v1.6"/><path d="M2.5 12.6v2.6M21.5 12.6v2.6"/></svg><span>AI usage</span></a>
             <a href="#membership" data-tab="membership"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v5c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V7z"/><path d="m9 12 2 2 4-4"/></svg><span>Membership</span></a>
             <a href="#discord" data-tab="discord"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span><span class="core-text">Qvfpbeq</span></span></a>
           </nav>
@@ -55,70 +56,91 @@
                 <p>Your name in chat and your account details.</p>
               </div>
             </header>
-            <div class="acct-card">
-              <div class="acct-row acct-row-wrap">
-                <div class="acct-row-text">
-                  <label class="acct-label" for="displayNameInput">Display name</label>
-                  <div class="acct-sub">How your name appears in chat and on your profile.</div>
-                </div>
-                <div class="acct-inline">
-                  <input type="text" class="ol-input" id="displayNameInput" maxlength="24" autocomplete="nickname" placeholder="Your name in chat">
-                  <button class="ol-btn ol-btn-primary" type="button" id="displayNameSave">Save</button>
-                </div>
-              </div>
-              <div class="sync-msg acct-msg" id="displayNameMsg"></div>
-            </div>
-
-            <h2 class="acct-h pe-title">Chat profile</h2>
             <div class="acct-card pe-card" id="profileEditor">
-              <div class="pe-fields">
-                <div class="pe-field">
-                  <div class="acct-row-text">
-                    <div class="acct-label">Avatar</div>
-                    <div class="acct-sub">PNG, JPG or WEBP up to 2 MB. Animated GIFs need Plus or Premium.</div>
-                  </div>
-                  <div class="pe-btns">
-                    <button class="ol-btn ol-btn-primary" type="button" data-pick="avatar">Upload avatar</button>
-                    <button class="ol-btn" type="button" data-remove="avatar">Remove</button>
-                  </div>
-                </div>
-                <div class="pe-field">
-                  <div class="acct-row-text">
-                    <div class="acct-label">Banner</div>
-                    <div class="acct-sub">Shows at the top of your profile card. Up to 3 MB, wide pictures look best.</div>
-                  </div>
-                  <div class="pe-btns">
-                    <button class="ol-btn ol-btn-primary" type="button" data-pick="banner">Upload banner</button>
-                    <button class="ol-btn" type="button" data-remove="banner">Remove</button>
-                  </div>
-                </div>
-                <div class="pe-field pe-field-col">
-                  <div class="acct-row-text">
-                    <div class="acct-label">Banner color</div>
-                    <div class="acct-sub">Used when you don't have a banner picture.</div>
-                  </div>
-                  <div class="pe-swatches" id="peSwatches" role="radiogroup" aria-label="Banner color"></div>
-                </div>
-                <div class="pe-field pe-field-col">
-                  <div class="pe-bio-head"><label class="acct-label" for="peBio">About me</label><span class="pe-count" id="peCount">0/190</span></div>
-                  <textarea class="pe-bio" id="peBio" maxlength="190" rows="4" placeholder="Say something about yourself"></textarea>
-                  <div class="acct-sub">No links or contact info.</div>
-                </div>
-                <div class="pe-save-row">
-                  <button class="ol-btn ol-btn-primary" type="button" id="peSave">Save profile</button>
-                  <span class="sync-msg acct-msg pe-msg" id="peMsg"></span>
-                </div>
+              <div class="pe-tiles">
+                <section class="pe-group pe-group-wide"><label class="pe-group-h" for="displayNameInput">Display name</label><div class="pe-dn"><input type="text" class="ol-input" id="displayNameInput" maxlength="24" autocomplete="nickname" placeholder="Your name in chat"><button class="ol-btn ol-btn-primary" type="button" id="displayNameSave">Save</button></div><div class="sync-msg acct-msg pe-dn-msg" id="displayNameMsg"></div></section>
+                <section class="pe-group"><h4 class="pe-group-h">Avatar &amp; frame</h4><div class="pe-pair"><button type="button" class="pe-tile pe-tile-sq" id="peTileAv" data-pick="avatar" aria-label="Change picture"></button><button type="button" class="pe-tile pe-tile-sq" id="peTileFrame" data-open="avatarframe" aria-label="Change avatar frame"></button></div></section>
+                <section class="pe-group"><h4 class="pe-group-h">Name style</h4><button type="button" class="pe-tile pe-tile-wide" data-open="name" aria-label="Change name style"><span class="pe-tile-name" id="peTileName"></span></button></section>
+                <section class="pe-group"><h4 class="pe-group-h">Theme &amp; banner</h4><div class="pe-pair"><button type="button" class="pe-tile pe-tile-sq" id="peTileTheme" data-open="theme" aria-label="Change theme"></button><button type="button" class="pe-tile pe-tile-sq" id="peTileBanner" data-pick="banner" aria-label="Change banner"></button></div></section>
+                <section class="pe-group"><h4 class="pe-group-h">Profile frame</h4><div class="pe-pair"><button type="button" class="pe-tile pe-tile-sq" id="peTileCard" data-open="cardframe" aria-label="Change profile frame"></button><a class="pe-tile pe-tile-sq pe-tile-shop" href="shop"><span class="pe-tile-shop-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 4.5 3h15L21 8.5a2.25 2.25 0 0 1-4.5 0 2.25 2.25 0 0 1-4.5 0 2.25 2.25 0 0 1-4.5 0 2.25 2.25 0 0 1-4.5 0Z"/><path d="M5 11.5v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/></svg></span><span>Get more in the shop</span></a></div></section>
+                <section class="pe-group pe-group-wide"><h4 class="pe-group-h">About me</h4><button type="button" class="pe-tile pe-tile-wide pe-tile-bio" data-open="bio" aria-label="Edit about me"><span id="peTileBio"></span></button></section>
+                <span class="sync-msg acct-msg pe-msg" id="peMsg" aria-live="polite"></span>
               </div>
+              <div class="pe-stage">
               <div class="pe-preview" aria-label="Profile preview">
                 <div class="pe-banner" id="peBanner"></div>
-                <div class="pe-av" id="peAv"></div>
+                <div class="pe-pen-spot pe-pen-spot-banner"><button type="button" class="pe-pen" data-menu="banner" aria-label="Banner options" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg></button><div class="pe-menu" id="peMenu-banner" role="menu" hidden><button type="button" role="menuitem" class="pe-menu-item" data-pick="banner">Change banner</button><button type="button" role="menuitem" class="pe-menu-item" data-open="theme">Change theme</button><button type="button" role="menuitem" class="pe-menu-item danger" data-remove="banner">Remove banner</button></div></div>
+                <div class="pe-av-wrap"><div class="pe-av" id="peAv"></div><div class="pe-pen-spot pe-pen-spot-av"><button type="button" class="pe-pen pe-pen-av" data-menu="avatar" aria-label="Picture options" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg></button><div class="pe-menu" id="peMenu-avatar" role="menu" hidden><button type="button" role="menuitem" class="pe-menu-item" data-pick="avatar">Change picture</button><button type="button" role="menuitem" class="pe-menu-item" data-open="avatarframe">Change avatar frame</button><button type="button" role="menuitem" class="pe-menu-item danger" data-remove="avatar">Remove picture</button></div></div></div>
                 <div class="pe-pbody">
-                  <strong class="pe-name" id="peName"></strong>
+                  <div class="pe-name-row"><strong class="pe-name" id="peName"></strong><button type="button" class="pe-pen pe-pen-inline" data-open="name" aria-label="Edit name style"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg></button></div>
                   <div class="pe-ptag">Online</div>
-                  <div class="pe-ph">About me</div>
+                  <div class="pe-ph"><span>About me</span><button type="button" class="pe-pen pe-pen-inline" data-open="bio" aria-label="Edit about me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></svg></button></div>
                   <p class="pe-pbio" id="pePreviewBio"></p>
                 </div>
               </div>
+              </div>
+              <dialog class="pe-sheet" id="peSheet-avatarframe" aria-labelledby="peSheetT-avatarframe"><div class="pe-sheet-box"><div class="pe-sheet-head"><div><h3 id="peSheetT-avatarframe">Avatar frame</h3><p class="pe-sheet-sub">A frame around your picture in chat. It changes right away.</p></div><button type="button" class="pe-sheet-x" data-sheet-cancel aria-label="Close">&times;</button></div><div class="pe-sheet-body"><div class="pe-field pe-field-col">
+                  
+                  <div class="pe-frames" id="peAvatarFrames" role="radiogroup" aria-label="Avatar frame"></div>
+                </div></div><div class="pe-sheet-foot"><span class="sync-msg acct-msg pe-sheet-msg" aria-live="polite"></span><button type="button" class="ol-btn ol-btn-primary" data-sheet-done>Done</button></div></div></dialog>
+              <dialog class="pe-sheet" id="peSheet-cardframe" aria-labelledby="peSheetT-cardframe"><div class="pe-sheet-box"><div class="pe-sheet-head"><div><h3 id="peSheetT-cardframe">Profile frame</h3><p class="pe-sheet-sub">A frame around your whole profile card. It changes right away.</p></div><button type="button" class="pe-sheet-x" data-sheet-cancel aria-label="Close">&times;</button></div><div class="pe-sheet-body"><div class="pe-field pe-field-col">
+                  
+                  <div class="pe-frames" id="peCardFrames" role="radiogroup" aria-label="Profile frame"></div>
+                </div></div><div class="pe-sheet-foot"><span class="sync-msg acct-msg pe-sheet-msg" aria-live="polite"></span><button type="button" class="ol-btn ol-btn-primary" data-sheet-done>Done</button></div></div></dialog>
+              <dialog class="pe-sheet" id="peSheet-theme" aria-labelledby="peSheetT-theme"><div class="pe-sheet-box"><div class="pe-sheet-head"><div><h3 id="peSheetT-theme">Theme</h3><p class="pe-sheet-sub">A solid color for your banner, or a theme that fills your whole card.</p></div><button type="button" class="pe-sheet-x" data-sheet-cancel aria-label="Close">&times;</button></div><div class="pe-sheet-body"><div class="pe-field pe-field-col">
+                  <div class="acct-row-text">
+                    <div class="acct-label">Profile color</div>
+                    <div class="acct-sub">Solid colors your banner when you don't have a picture. A theme fills your whole profile card with a gradient.</div>
+                  </div>
+                  <div class="pe-tabs" role="tablist" aria-label="Profile color type">
+                    <button type="button" class="pe-tab" role="tab" data-banner-mode="solid">Solid</button>
+                    <button type="button" class="pe-tab" role="tab" data-banner-mode="gradient">Theme <span class="pe-plus">Plus</span></button>
+                  </div>
+                  <div class="pe-swatches" id="peSwatches" role="radiogroup" aria-label="Banner color"></div>
+                  <div class="pe-grad" id="peBannerGrad" hidden>
+                    <div class="pe-presets" id="peBannerPresets" role="radiogroup" aria-label="Banner gradient presets"></div>
+                    <div class="pe-grad-row">
+                      <label class="pe-stop"><input type="color" data-banner-stop="0" aria-label="First banner color"></label>
+                      <label class="pe-stop"><input type="color" data-banner-stop="1" aria-label="Second banner color"></label>
+                      <label class="pe-angle">Angle <input type="range" id="peBannerAngle" min="0" max="360" step="15" aria-label="Banner gradient angle"></label>
+                    </div>
+                  </div>
+                </div></div><div class="pe-sheet-foot"><span class="sync-msg acct-msg pe-sheet-msg" aria-live="polite"></span><button type="button" class="ol-btn" data-sheet-cancel>Cancel</button><button type="button" class="ol-btn ol-btn-primary" data-save>Save</button></div></div></dialog>
+              <dialog class="pe-sheet" id="peSheet-name" aria-labelledby="peSheetT-name"><div class="pe-sheet-box"><div class="pe-sheet-head"><div><h3 id="peSheetT-name">Name style</h3><p class="pe-sheet-sub">How your name looks in chat and on your profile.</p></div><button type="button" class="pe-sheet-x" data-sheet-cancel aria-label="Close">&times;</button></div><div class="pe-sheet-body"><div class="pe-field pe-field-col">
+                  <div class="acct-row-text">
+                    <div class="acct-label">Name color</div>
+                    <div class="acct-sub">How your name looks in chat and on your profile.</div>
+                  </div>
+                  <div class="pe-tabs" role="tablist" aria-label="Name color type">
+                    <button type="button" class="pe-tab" role="tab" data-name-mode="solid">Solid</button>
+                    <button type="button" class="pe-tab" role="tab" data-name-mode="gradient">Gradient <span class="pe-plus">Plus</span></button>
+                  </div>
+                  <div class="pe-swatches" id="peNameSwatches" role="radiogroup" aria-label="Name color"></div>
+                  <div class="pe-grad" id="peNameGrad" hidden>
+                    <div class="pe-presets" id="peNamePresets" role="radiogroup" aria-label="Gradient presets"></div>
+                    <div class="pe-grad-row">
+                      <label class="pe-stop"><input type="color" data-name-stop="0" aria-label="First color"></label>
+                      <label class="pe-stop"><input type="color" data-name-stop="1" aria-label="Second color"></label>
+                      <label class="pe-stop pe-stop-opt"><input type="color" data-name-stop="2" aria-label="Third color"></label>
+                      <label class="pe-check"><input type="checkbox" id="peNameThird"> 3 colors</label>
+                      <label class="pe-check"><input type="checkbox" id="peNameAnim"> Animate</label>
+                    </div>
+                  </div>
+                </div><div class="pe-field pe-field-col">
+                  <div class="acct-row-text">
+                    <div class="acct-label">Name font <span class="pe-plus">Plus</span></div>
+                    <div class="acct-sub">Pick a style for your name. Other people see it in chat.</div>
+                  </div>
+                  <div class="pe-fonts" id="peFonts" role="radiogroup" aria-label="Name font"></div>
+                </div><div class="pe-upsell" id="peUpsell" hidden>
+                  <span>Gradients and fonts come with Plus and Premium. You can also buy single ones with coins.</span>
+                  <span class="pe-upsell-btns"><a class="ol-btn" href="shop">Open shop</a><button type="button" class="ol-btn ol-btn-primary" id="pePlans">See plans</button></span>
+                </div></div><div class="pe-sheet-foot"><span class="sync-msg acct-msg pe-sheet-msg" aria-live="polite"></span><button type="button" class="ol-btn" data-sheet-cancel>Cancel</button><button type="button" class="ol-btn ol-btn-primary" data-save>Save</button></div></div></dialog>
+              <dialog class="pe-sheet" id="peSheet-bio" aria-labelledby="peSheetT-bio"><div class="pe-sheet-box"><div class="pe-sheet-head"><div><h3 id="peSheetT-bio">About me</h3><p class="pe-sheet-sub">Say something about yourself. No links or contact info.</p></div><button type="button" class="pe-sheet-x" data-sheet-cancel aria-label="Close">&times;</button></div><div class="pe-sheet-body"><div class="pe-field pe-field-col">
+                  <div class="pe-bio-head"><label class="acct-label" for="peBio">About me</label><span class="pe-count" id="peCount">0/190</span></div>
+                  <textarea class="pe-bio" id="peBio" maxlength="190" rows="4" placeholder="Say something about yourself"></textarea>
+                  <div class="acct-sub">No links or contact info.</div>
+                </div></div><div class="pe-sheet-foot"><span class="sync-msg acct-msg pe-sheet-msg" aria-live="polite"></span><button type="button" class="ol-btn" data-sheet-cancel>Cancel</button><button type="button" class="ol-btn ol-btn-primary" data-save>Save</button></div></div></dialog>
               <input type="file" id="peFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
             </div>
 
@@ -259,13 +281,14 @@
     </div>
   </div>
 
-  <script src="j/18b1605383.js"></script>
+  <script src="j/649c0fc82c.js"></script>
   <script src="j/745023a192.js"></script>
   <script src="j/8f2c632c14.js"></script>
   <script src="j/e09c787276.js"></script>
   <script src="j/025caaf19a.js"></script>
-  <script src="j/71d7b59a73.js"></script>
-  <script src="j/dff367557e.js"></script>
+  <script src="j/076a4f3d82.js"></script>
+  <script src="j/0c14dfca7b.js"></script>
+  <script src="j/d003c63ba7.js"></script>
   <script src="j/88f7a4141d.js"></script>
   <script src="j/827fb75136.js"></script>
   <script type="module" src="j/125d1a1047.js"></script>
