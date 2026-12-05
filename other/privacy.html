@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="../s3-shim.js?v=8fed52c83f"></script>
+  <script src="../s3-shim.js?v=62d0fb3109"></script>
   <meta charset="UTF-8">
   <script src="../j/c63f0d8e5a.js"></script>
   <script src="../j/fa8314e014.js"></script>
@@ -40,8 +40,9 @@
           <ul>
             <li><strong>Account:</strong> your email address, username, password (stored only as a secure hash), plan, when you signed up and last logged in, and your profile picture, banner and name style if you add them. At sign-up we ask your birth month and year. We keep only your age group (13–15, 16–17 or 18 and over), not your birth date.</li>
             <li><strong>Discord:</strong> if you link Discord, your Discord user ID, username and roles in our server, to give you the plan that goes with your roles.</li>
-            <li><strong>Chat and posts:</strong> messages in public rooms, direct messages and groups, images and GIFs you send, mentions, friend requests and blocks, suggestion posts, replies and votes, and whether you're online or away. Public chat can be seen by other users.</li>
-            <li><strong>Moderation:</strong> chat messages and images are checked automatically by an AI service to catch rule-breaking content. We keep records of timeouts, restrictions and bans. If an image is blocked, a short note with your username, account ID and the reason goes to a private staff channel on Discord. The image itself is deleted.</li>
+            <li><strong>Chat and posts:</strong> messages in public rooms, direct messages and groups, images, voice messages and GIFs you send, mentions, friend requests and blocks, suggestion posts, replies and votes, and whether you're online or away. Public chat can be seen by other users.</li>
+            <li><strong>Moderation:</strong> chat messages, images and voice messages are checked automatically by an AI service to catch rule-breaking content. Voice messages are turned into text for this check. We keep records of timeouts, restrictions and bans. If an image is blocked, a short note with your username, account ID and the reason goes to a private staff channel on Discord. The image itself is deleted.</li>
+            <li><strong>Reports:</strong> if you report someone, we keep who made the report, who it is about, the reason, your note and the time. The reported person's messages from the last 7 days that you could see are checked by an AI service, and the report goes with the messages most likely to matter to a private staff channel on Discord. The reported person isn't told who reported them.</li>
             <li><strong>Spam and bot checks:</strong> when you sign up, send friend requests, message people who aren't your friends, or hit a sending limit, we may record your account ID, the type of activity, the time and, where it applies, the other person's account ID. We also keep one-way coded versions of some direct messages and of the network you signed up from, to spot repeated messages and groups of sign-ups. This record doesn't include the text of your messages or your IP address. If an account shows at least two signs of spam, it may be flagged for staff to review. A flag alone never bans an account.</li>
             <li><strong>Browser checks:</strong> to block bots, your browser may solve a small puzzle (ALTCHA) on your first visit, about once a day, when you sign up, and after several wrong passwords. It doesn't record your mouse, clicks, scrolling or typing. We use your IP address briefly to limit how many checks one network can make, and we keep only overall totals.</li>
             <li><strong>AI tools:</strong> what you type, and any screenshot you choose to share, is sent to our AI provider to create the answer. We don't save the text of your AI chats on our servers. We count how much AI you use each day, and for visitors who aren't signed in we use a random ID saved in the browser and the IP address to apply daily limits.</li>
@@ -63,11 +64,11 @@
           <h2>Who we share it with</h2>
           <p>We share information only with services that help run desync, and only what each one needs:</p>
           <ul>
-            <li><strong>Navy (AI provider)</strong> receives AI prompts and screenshots you share, and chat messages and images for automatic moderation.</li>
+            <li><strong>Navy (AI provider)</strong> receives AI prompts and screenshots you share, chat messages, images and voice messages for automatic moderation, and the messages included in a report.</li>
             <li><strong>Stripe</strong> processes payments.</li>
             <li><strong>Google Analytics</strong> measures how the site is used, with cookies.</li>
             <li><strong>Ad partners</strong>, including Adsterra and RevIQ with Google Ad Manager and its bidding partners, show ads and may use cookies and device identifiers under their own privacy policies.</li>
-            <li><strong>Discord</strong>, if you link your account, to check your roles and send you codes, and for the staff notes described above.</li>
+            <li><strong>Discord</strong>, if you link your account, to check your roles and send you codes, and for the staff notes and reports described above.</li>
             <li><strong>Proxy providers</strong>, including Decodo for some sites, carry pages you open through the web proxy and some music requests.</li>
             <li><strong>Klipy</strong> receives GIF searches, and lyrics services receive song names.</li>
             <li><strong>Our own email server</strong> sends account emails.</li>
@@ -96,6 +97,8 @@
           <h2>How long we keep it</h2>
           <ul>
             <li>Account data, messages, posts, saves, coins, items and your music library: until you delete them or delete your account.</li>
+            <li>Voice messages: about 30 days.</li>
+            <li>Reports: about 90 days.</li>
             <li>Daily AI usage records: about 31 days.</li>
             <li>Spam and bot check records: about 48 hours. Account flags: about 14 days after their last update, or up to about 21 days if staff dismiss them.</li>
             <li>Proxy error logs and other server logs: about a week.</li>
@@ -106,7 +109,7 @@
 
         <section id="rights">
           <h2>Your rights</h2>
-          <p>You can delete your account at any time from the Account page (Delete account). This permanently removes your account and the data tied to it, including messages and DMs, uploaded images, posts, replies and votes, friends, groups you own, game saves, music library, coins, items and arcade chips, AI usage records, and spam records and flags. You need to cancel an active paid plan first. Payment records and backups are kept as described above.</p>
+          <p>You can delete your account at any time from the Account page (Delete account). This permanently removes your account and the data tied to it, including messages and DMs, uploaded images and voice messages, reports you made or that are about you, posts, replies and votes, friends, groups you own, game saves, music library, coins, items and arcade chips, AI usage records, and spam records and flags. You need to cancel an active paid plan first. Payment records and backups are kept as described above.</p>
           <p>Depending on where you live, you may also have the right to:</p>
           <ul>
             <li>know what personal information we have about you and get a copy of it;</li>
@@ -139,7 +142,7 @@
     </div>
   </div>
 
-  <script src="../j/c7e2eb0bb9.js"></script>
+  <script src="../j/b5fe8b40fc.js"></script>
   <script src="../j/745023a192.js"></script>
   <script src="../j/88f7a4141d.js"></script>
   <script src="../j/649c0fc82c.js"></script>
