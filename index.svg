@@ -8,7 +8,6 @@
     </body>
   </foreignObject>
   <script><![CDATA[
-  // Settings for the mini player: no page shim runs here, so give it full URLs.
   window.__desyncApiBase = "https://desynctutoring.com";
   window.__desyncMusicUrl = new URL("article.html", location.href).href;
   ]]></script>
@@ -19,9 +18,25 @@
     var frame = document.getElementById("homeFrame");
     var msg = document.getElementById("msg");
     function say(text) { msg.textContent = text; msg.style.display = text ? "flex" : "none"; }
-    // The site's Home button calls this on the top window.
     window.desyncLoadHome = function () { frame.src = BASE + "main.html"; };
     frame.addEventListener("load", function () { if (frame.src) say(""); });
+    var seen = null, watcher = null;
+    function copyTitle() {
+      var d;
+      try { d = frame.contentDocument; } catch (e) { return; }
+      if (!d) return;
+      var t = d.title;
+      if (t && document.title !== t) document.title = t;
+      if (d !== seen && d.head) {
+        seen = d;
+        if (watcher) watcher.disconnect();
+        watcher = new MutationObserver(copyTitle);
+        watcher.observe(d.head, { childList: true, subtree: true, characterData: true });
+      }
+    }
+    frame.addEventListener("load", copyTitle);
+    document.addEventListener("visibilitychange", function () { setTimeout(copyTitle, 0); });
+    setInterval(copyTitle, 250);
     if (!("serviceWorker" in navigator)) { say("This browser can't open the site here."); return; }
     navigator.serviceWorker.register(BASE + "h7f28kd3-9g4m1xq-b5t03rj.js", { scope: BASE })
       .then(function () { return navigator.serviceWorker.ready; })
