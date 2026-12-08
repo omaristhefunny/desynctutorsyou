@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="s3-shim.js?v=2ab70f2318"></script>
+  <script src="s3-shim.js?v=222323e119"></script>
   <meta charset="UTF-8">
   <title>IXL | Dashboard</title>
   <link id="favicon" rel="icon" href="images/tab/ixl.png" type="image/png">
@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/ui.css?v=20261204">
-  <link rel="stylesheet" href="css/page-music.css?v=20261204">
+  <link rel="stylesheet" href="css/page-music.css?v=2026120802">
 </head>
 <body>
   <main class="ol-stage music">
@@ -122,7 +122,7 @@
   </div>
 
   <aside id="lyricsPanel" class="lyrics-panel" hidden aria-label="Lyrics">
-    <div class="lyrics-bg" aria-hidden="true"><div id="lyricsBgA" class="lyrics-bg-img"></div><div id="lyricsBgB" class="lyrics-bg-img"></div></div>
+    <div class="lyrics-bg" aria-hidden="true"><canvas id="lyricsMesh" class="ly-mesh"></canvas><div class="ly-grain"></div></div>
     <div class="lyrics-head" id="lyricsHead" title="Drag to move">
       <img id="lyricsArt" class="lyrics-art" alt="" hidden>
       <span class="lyrics-heading"><span id="lyricsTitle" class="lyrics-title">Lyrics</span><span id="lyricsArtist" class="lyrics-artist"></span></span>
@@ -143,8 +143,8 @@
 
   <div id="lyfs" class="lyfs" hidden role="dialog" aria-label="Lyrics">
     <div class="lyfs-bg" aria-hidden="true">
-      <div class="lyfs-bg-img" id="lyfsBgA"></div>
-      <div class="lyfs-bg-img" id="lyfsBgB"></div>
+      <canvas id="lyfsMesh" class="ly-mesh"></canvas>
+      <div class="ly-grain"></div>
       <div class="lyfs-bg-shade"></div>
     </div>
     <canvas id="lyfsViz" class="lyfs-viz" aria-hidden="true"></canvas>
@@ -154,7 +154,7 @@
         <div class="lyfs-meta"><div id="lyfsTitle" class="lyfs-title"></div><div id="lyfsArtist" class="lyfs-artist"></div></div>
         <div class="lyfs-seek">
           <div id="lyfsBar" class="lyfs-bar" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100"><div id="lyfsFill" class="lyfs-fill"></div></div>
-          <span id="lyfsTime" class="lyfs-time">0:00 / 0:00</span>
+          <div class="lyfs-times"><span id="lyfsTime" class="lyfs-time">0:00</span><span id="lyfsLeft" class="lyfs-time">-0:00</span></div>
         </div>
         <div class="lyfs-pill">
           <button id="lyfsFav" class="lyfs-btn lyfs-fav" type="button" aria-label="Save to favorites">
@@ -241,7 +241,7 @@
   <script src="j/827fb75136.js"></script>
   <script src="j/745023a192.js"></script>
   <script src="j/88f7a4141d.js"></script>
-  <script src="j/32ea7e01f8.js"></script>
+  <script src="j/b93178641f.js"></script>
   <script type="module" src="j/125d1a1047.js"></script>
   <script src="j/44cb6571ca.js"></script>
 </body>
