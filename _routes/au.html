@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="s3-shim.js?v=e7e897dbdb"></script>
+  <script src="s3-shim.js?v=c2f790ffb7"></script>
   <meta charset="UTF-8">
   <title>IXL | Dashboard</title>
   <link id="favicon" rel="icon" href="images/tab/ixl.png" type="image/png">
@@ -15,30 +15,29 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/ui.css?v=20261204">
-  <link rel="stylesheet" href="css/page-music.css?v=2026121002">
+  <link rel="stylesheet" href="css/page-music.css?v=2026121003">
 </head>
 <body>
   <main class="ol-stage music">
     <aside id="libSide" class="lib-side" aria-label="Your library"></aside>
     <div class="music-main">
-    <header class="music-head">
+    <header class="music-head"></header>
+    <div class="music-top">
+      <h1 class="music-title"><span class="mt-brand">Music</span><span id="musicTitle">Home</span></h1>
       <div class="music-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.35-4.35"></path>
         </svg>
         <input type="text" id="musicSearch" class="music-search-input"
-               placeholder="Search songs, artists…" autocomplete="off" aria-label="Search music">
+               placeholder="Search songs, artists, albums" autocomplete="off" aria-label="Search music">
         <button type="button" class="music-search-clear" id="musicClear" aria-label="Clear search" hidden>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
       <div class="music-settings" id="musicSettings">
-        <button type="button" class="music-gear" id="musicGear" aria-label="Music settings" aria-haspopup="true" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
+        <button type="button" class="music-gear" id="musicGear" aria-label="Music settings" title="Music settings" aria-haspopup="true" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 6h-8M8 6H4M20 12h-4M12 12H4M20 18h-9M7 18H4"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg>
         </button>
         <div class="music-pop" id="musicPop" hidden role="menu" aria-label="Music settings">
           <div class="music-pop-sec">
@@ -59,7 +58,12 @@
           </div>
         </div>
       </div>
-    </header>
+      <nav class="music-tabs" id="musicTabs" role="tablist" aria-label="Music">
+        <button type="button" class="music-tab active" data-tab="home" role="tab" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span>Home</span></button>
+        <button type="button" class="music-tab" data-tab="search" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span>Search</span></button>
+        <button type="button" class="music-tab" data-tab="library" role="tab" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Library</span></button>
+      </nav>
+    </div>
 
     <div id="musicStatus" class="music-status" hidden></div>
     <div id="musicBody" class="music-body"></div>
@@ -220,7 +224,7 @@
   <script src="j/b756c806d0.js"></script>
   <script src="j/745023a192.js"></script>
   <script src="j/88f7a4141d.js"></script>
-  <script src="j/d3ef3b9475.js"></script>
+  <script src="j/83d9488417.js"></script>
   <script type="module" src="j/125d1a1047.js"></script>
   <script src="j/10bb7b67a3.js"></script>
 </body>
