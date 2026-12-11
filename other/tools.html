@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="../s3-shim.js?v=98f1cd4682"></script>
+  <meta charset="UTF-8">
+  <script src="../j/25c9e2f06e.js"></script>
+  <script src="../j/fa8314e014.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link id="favicon" rel="icon" type="image/png" href="../images/tab/ixl.png">
+  <title>IXL | Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/page-privacy.css?v=2026120801">
+  <link rel="stylesheet" href="../css/ui.css?v=20261204">
+  <style>.tool-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}.tool-install,.tool-copy{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;border-radius:var(--radius,8px);font:600 14px/1 inherit;cursor:pointer;text-decoration:none}.tool-install{background:var(--accent);color:var(--acc-ink)!important;cursor:grab}.tool-copy{border:1px solid var(--line-strong);background:none;color:var(--text)}.tool-copy:hover{background:var(--surface-hover)}.tool-file{font-size:13px;color:var(--text-dim)}</style>
+</head>
+<body>
+  <div class="legal-shell">
+    <nav class="legal-top">
+      <div class="legal-tabs">
+        <a href="../about">About</a>
+        <a href="../faq">FAQ</a>
+        <a href="../contact">Contact</a>
+        <a href="../tools" class="active" aria-current="page">Tools</a>
+      </div>
+    </nav>
+
+    <div class="legal-wrap">
+      <aside class="legal-aside">
+        <h1>Tools</h1>
+        <p class="legal-sub">Updated December 11, 2026</p>
+      </aside>
+
+      <div class="legal-body">
+        <section>
+          <h2>How to install</h2>
+          <p>A bookmarklet is a bookmark that runs a small piece of code on the page you are viewing. Show your bookmarks bar, then drag a button below onto it. On a phone, or if dragging doesn't work, press Copy code, make a new bookmark and paste the code as its address.</p>
+          <p>Each tool is under 2 KB, uses nothing outside the page and sends nothing anywhere. Running one twice is safe.</p>
+        </section>
+        <section class="tool">
+          <h2>Dark reading mode</h2>
+          <p>Turns a bright page dark for easier reading at night. Pictures and videos keep their real colors. Run it again to switch back.</p>
+          <div class="tool-row">
+            <a class="tool-install" href="javascript:(function(){var t=&quot;dsync-dark&quot;,n=document.getElementById(t);if(n){n.remove();return}var e=document.createElement(&quot;style&quot;);e.id=t,e.textContent=&quot;html{filter:invert(.92) hue-rotate(180deg)!important;background:%23fff!important}img,video,picture,canvas,iframe,embed,object,[style*=&#x27;background-image&#x27;]{filter:invert(1) hue-rotate(180deg)!important}&quot;,(document.head||document.documentElement).appendChild(e)})()" title="Drag this to your bookmarks bar">Dark reading mode</a>
+            <button type="button" class="tool-copy" data-code="javascript:(function(){var t=&quot;dsync-dark&quot;,n=document.getElementById(t);if(n){n.remove();return}var e=document.createElement(&quot;style&quot;);e.id=t,e.textContent=&quot;html{filter:invert(.92) hue-rotate(180deg)!important;background:%23fff!important}img,video,picture,canvas,iframe,embed,object,[style*=&#x27;background-image&#x27;]{filter:invert(1) hue-rotate(180deg)!important}&quot;,(document.head||document.documentElement).appendChild(e)})()">Copy code</button>
+            <a class="tool-file" href="../tools/dark.js">View file (406 bytes)</a>
+          </div>
+        </section>
+        <section class="tool">
+          <h2>Enlarge the main text</h2>
+          <p>Pulls the main text out of an article and shows it large, on a plain background, without menus or sidebars. Press Close or run it again to go back.</p>
+          <div class="tool-row">
+            <a class="tool-install" href="javascript:(function(){var s=&quot;dsync-read&quot;,c=document.getElementById(s);if(c){c.remove(),document.documentElement.style.overflow=c.dataset.o||&quot;&quot;;return}var n=document.querySelector(&quot;article&quot;)||document.querySelector(&quot;main&quot;);if(!n){var u=0;document.querySelectorAll(&quot;p&quot;).forEach(function(t){var r=t.parentElement,o=0;r.querySelectorAll(&quot;:scope &gt; p&quot;).forEach(function(a){o+=a.textContent.length}),o&gt;u&amp;&amp;(u=o,n=r)})}n||(n=document.body);var e=document.createElement(&quot;div&quot;);e.id=s,e.dataset.o=document.documentElement.style.overflow,e.setAttribute(&quot;style&quot;,&quot;position:fixed;inset:0;z-index:2147483647;overflow:auto;background:%23fbfaf7;color:%231b1b1b;padding:48px 20px&quot;);var i=document.createElement(&quot;div&quot;);i.setAttribute(&quot;style&quot;,&quot;max-width:68ch;margin:0 auto;font:22px/1.7 Georgia,serif&quot;);var l=document.createElement(&quot;h1&quot;);l.textContent=document.title,l.setAttribute(&quot;style&quot;,&quot;font:700 32px/1.25 system-ui,sans-serif;margin:0 0 24px&quot;),i.appendChild(l),n.querySelectorAll(&quot;h1,h2,h3,h4,p,li,blockquote,pre&quot;).forEach(function(t){var r=t.innerText.trim();if(!(!r||t.closest(&quot;nav,footer,aside&quot;))){var o=/^H/.test(t.tagName)?&quot;h2&quot;:t.tagName===&quot;PRE&quot;?&quot;pre&quot;:&quot;p&quot;,a=document.createElement(o);a.textContent=(t.tagName===&quot;LI&quot;?&quot;\u2022 &quot;:&quot;&quot;)+r,a.setAttribute(&quot;style&quot;,o===&quot;h2&quot;?&quot;font:700 26px/1.3 system-ui,sans-serif;margin:32px 0 12px&quot;:o===&quot;pre&quot;?&quot;white-space:pre-wrap;font:17px/1.5 monospace&quot;:&quot;margin:0 0 20px&quot;),i.appendChild(a)}});var d=document.createElement(&quot;button&quot;);d.textContent=&quot;Close&quot;,d.setAttribute(&quot;style&quot;,&quot;position:fixed;top:14px;right:18px;padding:8px 16px;font:600 15px system-ui,sans-serif;border:1px solid %23888;border-radius:8px;background:%23fff;color:%23111;cursor:pointer&quot;),d.onclick=function(){e.remove(),document.documentElement.style.overflow=e.dataset.o},e.append(d,i),document.body.appendChild(e),document.documentElement.style.overflow=&quot;hidden&quot;})()" title="Drag this to your bookmarks bar">Enlarge the main text</a>
+            <button type="button" class="tool-copy" data-code="javascript:(function(){var s=&quot;dsync-read&quot;,c=document.getElementById(s);if(c){c.remove(),document.documentElement.style.overflow=c.dataset.o||&quot;&quot;;return}var n=document.querySelector(&quot;article&quot;)||document.querySelector(&quot;main&quot;);if(!n){var u=0;document.querySelectorAll(&quot;p&quot;).forEach(function(t){var r=t.parentElement,o=0;r.querySelectorAll(&quot;:scope &gt; p&quot;).forEach(function(a){o+=a.textContent.length}),o&gt;u&amp;&amp;(u=o,n=r)})}n||(n=document.body);var e=document.createElement(&quot;div&quot;);e.id=s,e.dataset.o=document.documentElement.style.overflow,e.setAttribute(&quot;style&quot;,&quot;position:fixed;inset:0;z-index:2147483647;overflow:auto;background:%23fbfaf7;color:%231b1b1b;padding:48px 20px&quot;);var i=document.createElement(&quot;div&quot;);i.setAttribute(&quot;style&quot;,&quot;max-width:68ch;margin:0 auto;font:22px/1.7 Georgia,serif&quot;);var l=document.createElement(&quot;h1&quot;);l.textContent=document.title,l.setAttribute(&quot;style&quot;,&quot;font:700 32px/1.25 system-ui,sans-serif;margin:0 0 24px&quot;),i.appendChild(l),n.querySelectorAll(&quot;h1,h2,h3,h4,p,li,blockquote,pre&quot;).forEach(function(t){var r=t.innerText.trim();if(!(!r||t.closest(&quot;nav,footer,aside&quot;))){var o=/^H/.test(t.tagName)?&quot;h2&quot;:t.tagName===&quot;PRE&quot;?&quot;pre&quot;:&quot;p&quot;,a=document.createElement(o);a.textContent=(t.tagName===&quot;LI&quot;?&quot;\u2022 &quot;:&quot;&quot;)+r,a.setAttribute(&quot;style&quot;,o===&quot;h2&quot;?&quot;font:700 26px/1.3 system-ui,sans-serif;margin:32px 0 12px&quot;:o===&quot;pre&quot;?&quot;white-space:pre-wrap;font:17px/1.5 monospace&quot;:&quot;margin:0 0 20px&quot;),i.appendChild(a)}});var d=document.createElement(&quot;button&quot;);d.textContent=&quot;Close&quot;,d.setAttribute(&quot;style&quot;,&quot;position:fixed;top:14px;right:18px;padding:8px 16px;font:600 15px system-ui,sans-serif;border:1px solid %23888;border-radius:8px;background:%23fff;color:%23111;cursor:pointer&quot;),d.onclick=function(){e.remove(),document.documentElement.style.overflow=e.dataset.o},e.append(d,i),document.body.appendChild(e),document.documentElement.style.overflow=&quot;hidden&quot;})()">Copy code</button>
+            <a class="tool-file" href="../tools/enlarge.js">View file (1,833 bytes)</a>
+          </div>
+        </section>
+        <section class="tool">
+          <h2>Click Next</h2>
+          <p>Finds the Next button or link on a page with several pages, such as a search result, a story or a forum thread, and clicks it. If there is none, it says so.</p>
+          <div class="tool-row">
+            <a class="tool-install" href="javascript:(function(){var n=document.querySelector(&quot;link[rel~=next][href],a[rel~=next][href]&quot;),u=/^(next|next page|next chapter|older|older posts|more|load more|continue|›|»|→|&gt;|&gt;&gt;)$/i,r=null;if(!n)for(var i=document.querySelectorAll(&quot;a,button,[role=button],input[type=button],input[type=submit]&quot;),o=0;o&lt;i.length&amp;&amp;!r;o++){var e=i[o],a=(e.getAttribute(&quot;aria-label&quot;)||e.innerText||e.value||e.title||&quot;&quot;).replace(/\s+/g,&quot; &quot;).trim(),d=e.getBoundingClientRect();d.width&amp;&amp;d.height&amp;&amp;!e.disabled&amp;&amp;u.test(a.replace(/\s*[›»→&gt;]+$/,&quot;&quot;).trim()||a)&amp;&amp;(r=e)}if(n&amp;&amp;n.tagName===&quot;LINK&quot;){location.href=n.href;return}if(n||r){(n||r).click();return}var t=document.getElementById(&quot;dsync-next&quot;);t&amp;&amp;t.remove(),t=document.createElement(&quot;div&quot;),t.id=&quot;dsync-next&quot;,t.textContent=&quot;No next button found on this page.&quot;,t.setAttribute(&quot;style&quot;,&quot;position:fixed;left:50%25;bottom:24px;transform:translateX(-50%25);z-index:2147483647;padding:10px 16px;border-radius:8px;background:%23111;color:%23fff;font:14px system-ui,sans-serif&quot;),document.body.appendChild(t),setTimeout(function(){t.remove()},2500)})()" title="Drag this to your bookmarks bar">Click Next</a>
+            <button type="button" class="tool-copy" data-code="javascript:(function(){var n=document.querySelector(&quot;link[rel~=next][href],a[rel~=next][href]&quot;),u=/^(next|next page|next chapter|older|older posts|more|load more|continue|›|»|→|&gt;|&gt;&gt;)$/i,r=null;if(!n)for(var i=document.querySelectorAll(&quot;a,button,[role=button],input[type=button],input[type=submit]&quot;),o=0;o&lt;i.length&amp;&amp;!r;o++){var e=i[o],a=(e.getAttribute(&quot;aria-label&quot;)||e.innerText||e.value||e.title||&quot;&quot;).replace(/\s+/g,&quot; &quot;).trim(),d=e.getBoundingClientRect();d.width&amp;&amp;d.height&amp;&amp;!e.disabled&amp;&amp;u.test(a.replace(/\s*[›»→&gt;]+$/,&quot;&quot;).trim()||a)&amp;&amp;(r=e)}if(n&amp;&amp;n.tagName===&quot;LINK&quot;){location.href=n.href;return}if(n||r){(n||r).click();return}var t=document.getElementById(&quot;dsync-next&quot;);t&amp;&amp;t.remove(),t=document.createElement(&quot;div&quot;),t.id=&quot;dsync-next&quot;,t.textContent=&quot;No next button found on this page.&quot;,t.setAttribute(&quot;style&quot;,&quot;position:fixed;left:50%25;bottom:24px;transform:translateX(-50%25);z-index:2147483647;padding:10px 16px;border-radius:8px;background:%23111;color:%23fff;font:14px system-ui,sans-serif&quot;),document.body.appendChild(t),setTimeout(function(){t.remove()},2500)})()">Copy code</button>
+            <a class="tool-file" href="../tools/next.js">View file (1,061 bytes)</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>document.querySelectorAll(".tool-copy").forEach(function(b){b.addEventListener("click",function(){var t=b.getAttribute("data-code");var done=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy code"},1500)};var old=function(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(e){}a.remove()};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,old);else old()})})</script>
+  <script src="../j/10bb7b67a3.js"></script>
+  <script src="../j/745023a192.js"></script>
+  <script src="../j/88f7a4141d.js"></script>
+  <script src="../j/649c0fc82c.js"></script>
+  <script src="../j/b756c806d0.js"></script>
+  <script type="module" src="../j/125d1a1047.js"></script>
+</body>
+</html>

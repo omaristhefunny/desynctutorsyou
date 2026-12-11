@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="../s3-shim.js?v=98f1cd4682"></script>
+  <meta charset="UTF-8">
+  <title>__GP_TITLE__</title>
+  <link rel="icon" type="image/png" href="../images/tab/ixl.png">
+  <script>try{if(window.parent===window||window.parent!==window.top||!window.top.olParticles)window.__dsOwnBg=1}catch(e){window.__dsOwnBg=1}</script>
+
+  <script src="../j/25c9e2f06e.js"></script>
+  <script src="../j/fa8314e014.js"></script>
+  <script src="../j/c711ae7635.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="__GP_DESC__">
+  <link rel="canonical" href="__GP_URL__">
+  <meta property="og:title" content="__GP_NAME__ on desync">
+  <meta property="og:description" content="__GP_DESC__">
+  <meta property="og:url" content="__GP_URL__">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/ui.css?v=20261204">
+  <link rel="stylesheet" href="../css/education.css?v=20261204">
+  <link rel="stylesheet" href="../css/education-enhanced.css?v=2026121101">
+  <link rel="stylesheet" href="../css/game-page.css?v=2026121101">
+</head>
+<body>
+  <main class="ol-stage gp">
+    <nav class="gp-crumbs" aria-label="Breadcrumb"><a href="../games">Games</a><span aria-hidden="true">/</span><span>__GP_CAT__</span></nav>
+
+    <header class="gp-head">
+      <h1 class="ol-h1">__GP_NAME__</h1>
+      <p class="gp-meta">__GP_CAT__ · From __GP_PROVIDER__</p>
+      <button type="button" class="ol-btn ol-btn-primary gp-quick" data-play>Play</button>
+    </header>
+
+    <div class="gp-layout">
+      <article class="gp-text">
+        <p>__GP_ABOUT__</p>
+        <h2>Controls</h2>
+        <p>__GP_CONTROLS__</p>
+        <h2>Saves and fullscreen</h2>
+        <p>__GP_SAVES__</p>
+        <h2>Tip</h2>
+        <p>__GP_TIP__</p>
+      </article>
+
+      <section class="gp-play" aria-label="Play __GP_NAME__">
+        <button type="button" class="gp-poster" id="gpPlay" aria-label="Play __GP_NAME__">
+          <img __GP_COVER_ATTRS__ data-cover="__GP_COVER_RAW__" width="440" height="440" alt="__GP_NAME__, browser game" decoding="async" fetchpriority="high">
+          <span class="gp-poster-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Play</span>
+        </button>
+        <noscript><p class="gp-note">Turn on JavaScript to play this game.</p></noscript>
+        <div class="gp-actions">
+          <button type="button" class="ol-btn gp-fav" id="gpFav" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span>Favorite</span></button>
+          <a class="ol-btn" href="../games">All games</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="gp-related">
+      <h2>__GP_RELATED_TITLE__</h2>
+      <ul>__GP_RELATED__</ul>
+    </section>
+  </main>
+
+  <div id="player" aria-hidden="true">
+    <div class="player-dock" id="playerPill" role="toolbar" aria-label="Game controls">
+      <button class="gd-btn gd-back" id="playerClose" type="button" title="Close the game">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        <span class="gd-label">Back</span>
+      </button>
+      <span class="gd-sep" aria-hidden="true"></span>
+      <h2 id="playerTitle" class="gd-title">__GP_NAME__</h2>
+      <span id="playerSync" class="player-sync" role="status" hidden></span>
+      <span class="gd-sep" aria-hidden="true"></span>
+      <button class="gd-btn player-sync-btn" id="playerSyncBtn" type="button" hidden title="Save your progress to your account now" aria-label="Save progress now">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.5-8.97A6 6 0 0 1 18 8a4 4 0 0 1 .5 7.97"/><path d="M12 12v8M9 15l3-3 3 3"/></svg>
+      </button>
+      <button class="gd-btn player-switch" id="playerSwitch" type="button" hidden title="Play this game from another server">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>
+        <span class="gd-sr">Switch server</span>
+      </button>
+      <button class="gd-btn" id="playerReload" type="button" title="Reload game" aria-label="Reload game">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>
+      </button>
+      <span class="gd-sep" aria-hidden="true"></span>
+      <button class="gd-btn" id="playerFull" type="button" title="Fullscreen" aria-label="Fullscreen">
+        <svg class="gd-fs-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        <svg class="gd-fs-out" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script type="application/json" id="gpData">__GP_DATA__</script>
+  <script src="../j/649c0fc82c.js"></script>
+  <script src="../j/10bb7b67a3.js"></script>
+  <script src="../j/745023a192.js"></script>
+  <script src="../j/88f7a4141d.js"></script>
+  <script src="../j/4b34765455.js"></script>
+  <script src="../j/99dd415bb5.js"></script>
+  <script src="../j/b756c806d0.js"></script>
+  <script type="module" src="../j/125d1a1047.js"></script>
+</body>
+</html>
