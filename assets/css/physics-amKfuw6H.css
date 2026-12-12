@@ -1,0 +1,15 @@
+    html, body { margin: 0; height: 100%; overflow: hidden; }
+    html { background: #000000; color-scheme: dark; }
+    body { background: transparent; font-family: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif; }
+    #particles-js { position: fixed; inset: 0; z-index: -1; }
+    #particles { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    #education-frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      z-index: 5;
+      background: transparent;
+    }
+

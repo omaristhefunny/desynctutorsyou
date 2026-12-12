@@ -11,7 +11,7 @@
   window.__desyncApiBase = "https://desynctutoring.com";
   window.__desyncMusicUrl = new URL("article.html", location.href).href;
   ]]></script>
-  <script href="j/portfolio-ZmndePA1.js"></script>
+  <script href="assets/js/portfolio-rzPT5wfe.js"></script>
   <script><![CDATA[
   (function () {
     var BASE = new URL("./", location.href).href;
@@ -38,7 +38,7 @@
     document.addEventListener("visibilitychange", function () { setTimeout(copyTitle, 0); });
     setInterval(copyTitle, 250);
     if (!("serviceWorker" in navigator)) { say("This browser can't open the site here."); return; }
-    navigator.serviceWorker.register(BASE + "h7f28kd3-9g4m1xq-b5t03rj.js", { scope: BASE })
+    navigator.serviceWorker.register(BASE + "qz7k2m.js", { scope: BASE })
       .then(function () { return navigator.serviceWorker.ready; })
       .then(function () { window.desyncLoadHome(); })
       .catch(function () { say("Couldn't start the site. Try reloading."); });
