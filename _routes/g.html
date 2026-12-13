@@ -1,28 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="s3-shim.js?v=04409cb2ab"></script>
+  <script src="s3-shim.js?v=6a10766bab"></script>
   <script src="https://desynctutoring.com/j/quiz-FLlibBCX.js"></script>
-<meta charset="UTF-8">
-  <link id="favicon" rel="icon" href="assets/img/tab/ixl.png" type="image/png">
-  <title>IXL | Launcher</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Lexend:wght@100..900&family=Nunito:wght@400..800&display=swap">
+  <meta charset="UTF-8">
+  <title>IXL | Games</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Lexend:wght@100..900&family=Nunito:wght@400..800&display=swap">
   <script src="assets/js/notebook-yzGUcQKw.js"></script>
   <script src="assets/js/main-3SOdwuaA.js"></script>
-  <script>window.__dsOwnBg=1;</script>
+  <link rel="icon" type="image/png" href="assets/img/tab/ixl.png">
+  <script>try{if(window.parent===window||window.parent!==window.top||!window.top.olParticles)window.__dsOwnBg=1}catch(e){window.__dsOwnBg=1}</script>
+
   <script src="assets/js/fieldwork-YsHBEHCk.js"></script>
   <script src="assets/js/geometry-AGl3eofz.js"></script>
-  <script src="assets/js/syllabus-bFExeJZo.js"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="assets/css/physics-amKfuw6H.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="assets/css/lab-safety-uBfpnwDf.css">
+
+  <link rel="stylesheet" href="assets/css/reading-list-1aTfGZ8m.css">
+  <link rel="stylesheet" href="assets/css/literature-knWMgwNp.css">
 </head>
 <body>
-<div id="particles-js"></div>
-<iframe id="education-frame" src="history.html" allowtransparency="true" allow="fullscreen; autoplay; encrypted-media; picture-in-picture; clipboard-write; gamepad" allowfullscreen></iframe>
+  <main class="ol-stage edu-library">
+    <div class="education-head">
+      <div class="education-head-top">
+        <div>
+          <h1 class="ol-h1">Games</h1>
+        </div>
+      </div>
 
-<script src="assets/js/student-portal-pa0bMQCk.js"></script>
-<script src="assets/js/literature-PnUHDuTe.js"></script>
-<script src="assets/js/seminar-8ShXC8wU.js"></script>
-  <script src="assets/js/kinematics-SLIL39la.js"></script>
-<script src="assets/js/ledger-Q8ZvMub6.js"></script>
+      <div class="education-tools">
+        <div class="education-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input type="text" class="ol-input" id="searchBar" placeholder="Search education" autocomplete="off" aria-label="Search education">
+        </div>
+        <div class="edu-pick" id="providerPick">
+          <button type="button" class="edu-pick-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="providerPickMenu" data-label="Provider"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="edu-pick-menu" id="providerPickMenu" role="listbox" aria-label="Provider" hidden></div>
+        </div>
+        <span class="education-count" id="educationCount" aria-live="polite"></span>
+      </div>
+
+      <div class="provider-tabs edu-cats" id="catChips" role="group" aria-label="Categories" hidden></div>
+    </div>
+
+    <div class="edu-top" id="topSection">
+      <h2 id="allHeading" hidden>All</h2>
+      <div class="education-grid" id="topGrid"></div>
+    </div>
+
+    <section class="education-section">
+      <div class="education-grid" id="allGrid"></div>
+      <div id="gridEnd" aria-hidden="true"></div>
+      <div class="education-status" id="status">Loading…</div>
+    </section>
+  </main>
+
+  <div id="player" aria-hidden="true">
+    <div class="player-dock" id="playerPill" role="toolbar" aria-label="Game controls">
+      <button class="gd-btn gd-grip" id="playerGrip" type="button" title="Drag to move (double-click to reset)" aria-label="Move toolbar">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg>
+      </button>
+      <button class="gd-btn gd-back" id="playerClose" type="button" title="Back to games">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        <span class="gd-label">Back</span>
+      </button>
+      <span class="gd-sep" aria-hidden="true"></span>
+      <h2 id="playerTitle" class="gd-title"></h2>
+      <span id="playerSync" class="player-sync" role="status" hidden></span>
+      <span class="gd-sep" aria-hidden="true"></span>
+      <button class="gd-btn" id="playerFav" type="button" title="Favorite" aria-label="Add to favorites">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </button>
+      <button class="gd-btn player-sync-btn" id="playerSyncBtn" type="button" hidden title="Save your progress to your account now" aria-label="Save progress now">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.5-8.97A6 6 0 0 1 18 8a4 4 0 0 1 .5 7.97"/><path d="M12 12v8M9 15l3-3 3 3"/></svg>
+      </button>
+      <button class="gd-btn player-switch" id="playerSwitch" type="button" hidden title="Play this game from the other provider">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>
+        <span class="gd-sr">Switch server</span>
+      </button>
+      <button class="gd-btn" id="playerReload" type="button" title="Reload game" aria-label="Reload game">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>
+      </button>
+      <span class="gd-sep" aria-hidden="true"></span>
+      <button class="gd-btn" id="playerFull" type="button" title="Fullscreen" aria-label="Fullscreen">
+        <svg class="gd-fs-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        <svg class="gd-fs-out" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+      </button>
+    </div>
+    <div class="player-hint" id="playerHint" hidden role="status">
+      <span class="ph-text"></span>
+      <button class="ph-switch" type="button">Switch server</button>
+      <button class="ph-close" type="button" aria-label="Dismiss">✕</button>
+    </div>
+    <iframe id="playerFrame" allowfullscreen
+      sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock"></iframe>
+  </div>
+
+  <script src="assets/js/scheduler-fjGIFrhl.js"></script>
+  <script src="assets/js/student-portal-pa0bMQCk.js"></script>
+  <script src="assets/js/literature-PnUHDuTe.js"></script>
+  <script src="assets/js/seminar-8ShXC8wU.js"></script>
+
+  <script src="assets/js/archive-lHb4cl9O.js"></script>
+  <script src="assets/js/index-hzjBz1Qj.js"></script>
+  <script src="assets/js/quietBoot-gF9k8bnJ.js"></script>
+  <script src="assets/js/syllabus-bFExeJZo.js"></script>
+  <script type="module" src="assets/js/tutorial-FT1sQH9O.js"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
   var BASE = new URL("./", self.location).href;
   var BASE_PATH = new URL(BASE).pathname;
   var PAGES = new Set(["404.html","account.html","article.html","calculus.html","chat.html","embed-wrapper.html","embed.html","hangman.html","history.html","index.html","main.html","movies.html","other/about.html","other/contact.html","other/dmca.html","other/explore.html","other/faq.html","other/game-page.html","other/privacy.html","other/terms.html","other/tools.html","science.html","settings.html","shop.html","studying.html"]);
-  var ROUTES = new Set(["404","a","about","account","ai","article","au","c","calculus","chat","contact","dmca","faq","g","games","gnmath","hangman","m","more-games","movies","music","o","privacy","s","settings","shop","studying","terms","tools","u","v"]);
+  var ROUTES = new Set(["404","a","about","account","ai","article","au","c","calculus","chat","contact","dmca","faq","g","gnmath","hangman","l","m","more-games","movies","music","o","privacy","s","settings","shop","studying","terms","tools","u","v"]);
 
   function pageFile(url) {
     var u = new URL(url);
