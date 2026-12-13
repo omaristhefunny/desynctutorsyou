@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="s3-shim.js?v=6a10766bab"></script>
+  <script src="s3-shim.js?v=9c03d00b19"></script>
   <script src="https://desynctutoring.com/j/quiz-FLlibBCX.js"></script>
   <meta charset="UTF-8">
 
@@ -11,55 +11,27 @@
   <script src="assets/js/fieldwork-YsHBEHCk.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="stylesheet" href="assets/css/lab-safety-uBfpnwDf.css">
-  <link rel="stylesheet" href="assets/css/unit-review-ujBWj63b.css">
+  <link rel="stylesheet" href="assets/css/lab-safety-yOnGAGMp.css">
+  <link rel="stylesheet" href="assets/css/unit-review-bvGORctS.css">
 </head>
 <body>
-  <div class="nf-bg" aria-hidden="true"></div>
-
   <main class="nf">
-    <p class="nf-tag"><span class="nf-pulse" aria-hidden="true"></span>Error 404 · Page not found</p>
-
-    <div class="nf-code" aria-hidden="true">
-      <span>4</span><span class="nf-zero">0</span><span>4</span>
-    </div>
-
-    <h1 class="nf-title">This page doesn't exist</h1>
-    <p class="nf-desc">The link may be old or mistyped. If a site you were browsing sent you here, go back and try again.</p>
-
-    <code class="nf-path" id="nfPath" hidden></code>
-
+    <h1 class="nf-code">404</h1>
+    <p class="nf-desc">Page not found.</p>
     <div class="nf-actions">
-      <button type="button" class="ol-btn ol-btn-primary nf-btn" id="nfBack">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-        Go back
+      <button type="button" class="ol-btn nf-btn" id="nfBack">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        Back
       </button>
-      <button type="button" class="ol-btn nf-btn" data-go="/m">
+      <button type="button" class="ol-btn ol-btn-primary nf-btn" data-go="/m">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>
         Home
       </button>
     </div>
-
-    <nav class="nf-links" aria-label="Popular pages">
-      <span class="nf-links-label">Or jump to</span>
-      <button type="button" data-go="/g">Education</button>
-      <button type="button" data-go="/movies">Movies</button>
-      <button type="button" data-go="/au">Music</button>
-      <button type="button" data-go="/a">AI</button>
-    </nav>
   </main>
 
   <script>
     (function () {
-      var path = document.getElementById("nfPath");
-      var p = location.pathname + location.search;
-      if (p && p !== "/" && !/\/404(\.html)?$/.test(location.pathname)) {
-        path.textContent = p.length > 60 ? p.slice(0, 57) + "…" : p;
-        path.hidden = false;
-      }
-      // Buttons rather than links, so the browser doesn't show the address
-      // in the corner on hover.
-      // On the S3 copies the site lives under a base path (window.__desyncBase).
       function go(p) { location.href = (window.__desyncBase || "/") + p.replace(/^\//, ""); }
       document.querySelectorAll("[data-go]").forEach(function (b) {
         b.addEventListener("click", function () { go(b.getAttribute("data-go")); });

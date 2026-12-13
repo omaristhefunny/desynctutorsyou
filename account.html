@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="s3-shim.js?v=6a10766bab"></script>
+  <script src="s3-shim.js?v=9c03d00b19"></script>
   <script src="https://desynctutoring.com/j/quiz-FLlibBCX.js"></script>
   <meta charset="UTF-8">
   <title>IXL | Account</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Lexend:wght@100..900&family=Nunito:wght@400..800&display=swap">
@@ -12,10 +12,10 @@
   <script src="assets/js/geometry-AGl3eofz.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="stylesheet" href="assets/css/syllabus-LxgM2bsB.css">
+  <link rel="stylesheet" href="assets/css/syllabus-K5RJQPHS.css">
   <link rel="stylesheet" href="assets/css/grammar-jIE1Gl0v.css">
   <link rel="preload" href="assets/1db49d9dcc.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/css/lab-safety-uBfpnwDf.css">
+  <link rel="stylesheet" href="assets/css/lab-safety-yOnGAGMp.css">
 </head>
 <body>
 
@@ -25,6 +25,7 @@
     </div>
 
     <div id="accountContent" style="display:none;">
+      <h1 class="acct-big">Account</h1>
       <div class="acct-app">
         <aside class="acct-side">
           <div class="acct-who">
@@ -50,12 +51,6 @@
 
         <main class="acct-main">
           <section class="acct-panel" data-panel="profile">
-            <header class="acct-panel-head">
-              <div>
-                <h1>Profile</h1>
-                <p>Your name in chat and your account details.</p>
-              </div>
-            </header>
             <div class="acct-card pe-card" id="profileEditor">
               <div class="pe-tiles">
                 <section class="pe-group pe-group-wide"><label class="pe-group-h" for="displayNameInput">Display name</label><div class="pe-dn"><input type="text" class="ol-input" id="displayNameInput" maxlength="24" autocomplete="nickname" placeholder="Your name in chat"><button class="ol-btn ol-btn-primary" type="button" id="displayNameSave">Save</button></div><div class="sync-msg acct-msg pe-dn-msg" id="displayNameMsg"></div></section>
@@ -149,7 +144,6 @@
               <div class="acct-row">
                 <div class="acct-row-text">
                   <div class="acct-label">Your plan</div>
-                  <div class="acct-sub">See what your plan includes, upgrade or manage billing.</div>
                 </div>
                 <div class="acct-inline pe-plan">
                   <div id="membershipBadge"></div>
@@ -171,14 +165,12 @@
           </section>
 
           <section class="acct-panel" data-panel="email" hidden>
-            <header class="acct-panel-head"><div><h1>Email</h1><p>Used for sign-in codes and password resets.</p></div></header>
             <div class="acct-card" id="emailCard">
               <div class="acct-pad" id="emailBody"></div>
             </div>
           </section>
 
           <section class="acct-panel" data-panel="ai" hidden>
-            <header class="acct-panel-head"><div><h1>AI usage</h1><p>Your daily AI allowance resets every day.</p></div></header>
             <div class="acct-card">
               <div class="acct-pad">
                 <div class="acct-usage">
@@ -194,7 +186,6 @@
           </section>
 
           <section class="acct-panel" data-panel="membership" hidden>
-            <header class="acct-panel-head"><div><h1>Membership</h1><p>Your plan, billing and what each plan includes.</p></div></header>
             <div id="subscriptionCard" style="display:none;">
               <h2 class="acct-h">Subscription</h2>
               <div class="acct-card"><div class="acct-pad" id="subscriptionBody"></div></div>
@@ -215,11 +206,10 @@
           </section>
 
           <section class="acct-panel" data-panel="links" hidden>
-            <header class="acct-panel-head"><div><h1>Links</h1><p>Pick what your school uses and get a link that works there. <span id="lkPer">You get 2 a week.</span></p></div></header>
             <div class="acct-card">
               <div class="acct-pad lk-top">
                 <div class="lk-meter" id="lkMeter" aria-hidden="true"></div>
-                <div class="lk-count"><strong id="lkLeft">Loading</strong><span class="acct-sub" id="lkReset"></span></div>
+                <div class="lk-count"><strong id="lkLeft">Loading</strong><span class="acct-sub" id="lkReset"></span><span class="acct-sub" id="lkPer"></span></div>
               </div>
               <div class="acct-pad lk-pick">
                 <div class="lk-pick-head"><label class="acct-label" for="lkSearch">Which one does your school use?</label><input type="search" class="ol-input lk-search" id="lkSearch" placeholder="Search" autocomplete="off"></div>
@@ -236,12 +226,11 @@
           </section>
 
           <section class="acct-panel" data-panel="discord" hidden>
-            <header class="acct-panel-head"><div><h1><span class="core-text">Qvfpbeq</span></h1><p>Link your account to get the plan your server roles include.</p></div></header>
             <div class="acct-card">
               <div id="linkStep1" class="acct-row acct-row-wrap">
                 <div class="acct-row-text">
                   <div class="acct-label">Link your account</div>
-                  <div class="acct-sub">You need to be in the desync server with DMs from server members on.</div>
+                  <div class="acct-sub">Join the desync server and allow DMs first.</div>
                 </div>
                 <div class="acct-inline">
                   <input type="text" class="ol-input core-ph" id="discordUsername" placeholder="Lbhe Qvfpbeq hfreanzr" autocomplete="off">
@@ -251,7 +240,7 @@
               <div id="linkStep2" class="acct-row acct-row-wrap" style="display:none;">
                 <div class="acct-row-text">
                   <div class="acct-label">Enter your code</div>
-                  <div class="acct-sub">Check your <span class="core-text">Qvfpbeq</span> DMs for a 6-digit code. It expires in 10 minutes.</div>
+                  <div class="acct-sub">Check your <span class="core-text">Qvfpbeq</span> DMs. It expires in 10 minutes.</div>
                 </div>
                 <div class="acct-inline">
                   <input type="text" class="ol-input" id="discordCode" placeholder="6-digit code" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
@@ -262,7 +251,7 @@
               <div id="linkStep3" class="acct-row" style="display:none;">
                 <div class="acct-row-text">
                   <div class="acct-label">Linked</div>
-                  <div class="acct-sub">Your plan follows your roles. Press Sync on Membership after a role changes.</div>
+                  <div class="acct-sub">Your plan follows your server roles.</div>
                 </div>
                 <button class="ol-btn acct-ghost" type="button" id="unlinkBtn">Unlink</button>
               </div>
@@ -271,12 +260,11 @@
           </section>
 
           <section class="acct-panel" data-panel="delete" hidden>
-            <header class="acct-panel-head"><div><h1>Delete account</h1><p>Permanently remove your account and its data.</p></div></header>
             <div class="acct-card acct-card-danger">
               <div class="acct-row acct-row-wrap">
                 <div class="acct-row-text">
-                  <div class="acct-label">This can't be undone</div>
-                  <div class="acct-sub">Deletes your account and everything tied to it: messages and DMs, friends, groups you own, game saves, music library and AI history.</div>
+                  <div class="acct-label">Delete your account</div>
+                  <div class="acct-sub">Removes your messages, friends, groups, saves, music and AI history.</div>
                 </div>
                 <button class="ol-btn acct-danger" type="button" id="deleteStartBtn">Delete account</button>
               </div>
@@ -308,7 +296,7 @@
   <script src="assets/js/moduleHost-y0kAtwEB.js"></script>
   <script src="assets/js/economics-1dQF8lIY.js"></script>
   <script src="assets/js/appCore-YsvKmaAm.js"></script>
-  <script src="assets/js/enrollment-oGJHOQxX.js"></script>
+  <script src="assets/js/enrollment-8U3Q7LL0.js"></script>
   <script src="assets/js/attendance-OdUNE1f3.js"></script>
   <script src="assets/js/glossary-euajUvER.js"></script>
   <script src="assets/js/seminar-8ShXC8wU.js"></script>

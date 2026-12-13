@@ -1,0 +1,54 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Nunito", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg, #000);
+  color: var(--text, #fff);
+  min-height: 100vh;
+}
+
+.nf {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.nf-code {
+  font-weight: 800;
+  font-size: clamp(88px, 18vw, 150px);
+  line-height: 1;
+  letter-spacing: -.03em;
+  color: var(--text, #fff);
+  user-select: none;
+}
+
+.nf-desc {
+  margin-top: 18px;
+  color: var(--text-dim, rgba(255,255,255,.62));
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.nf-btn { min-height: 46px; padding: 0 22px; font-size: 16px; font-weight: 700; }
+
+.nf-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
