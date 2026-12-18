@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="s3-shim.js?v=e91167adb6"></script>
+  <script src="s3-shim.js?v=94df61acb0"></script>
   <script src="https://desynctutoring.com/j/quiz-5ffqYbhl.js"></script>
   <meta charset="UTF-8">
   <title>Clever | Portal</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Lexend:wght@100..900&family=Nunito:wght@400..800&display=swap">
   <script src="assets/js/notebook-zSpdCMY4.js"></script>
   <script src="assets/js/main-Zp3FXCPJ.js"></script>
   <link rel="icon" href="assets/img/tab/clever.ico" type="image/x-icon">
-  <script src="assets/js/fieldwork-3Vwo8U5y.js"></script>
+  <script src="assets/js/fieldwork-jc3LtwsX.js"></script>
   <script src="assets/js/geometry-VmAuIDva.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Everything you need in one place."/>
 
   <link rel="preload" href="assets/69c78e3f92.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/css/lab-safety-nBkR6K3D.css">
+  <link rel="stylesheet" href="assets/css/lab-safety-PL4JQ1f0.css">
   <link rel="stylesheet" href="assets/css/planner-PZgsZwkA.css">
 </head>
 <body>
@@ -25,10 +25,6 @@
       <h1 class="settings-big">Settings</h1>
       <div class="settings-app" id="settingsApp">
         <aside class="settings-side">
-          <label class="settings-search">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input type="search" id="settingsSearch" placeholder="Search settings" aria-label="Search settings" autocomplete="off" spellcheck="false">
-          </label>
           <nav class="settings-nav" aria-label="Settings sections">
             <a href="#appearance" data-title="Appearance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.2-1-1.5-1-2.6 0-.9.7-1.5 1.7-1.5H17a4 4 0 0 0 4-4c0-4.6-4-8.200-9-8.200z"/><circle cx="7.500" cy="11" r="1"/><circle cx="11" cy="7.500" r="1"/><circle cx="15.500" cy="8.500" r="1"/></svg><span>Appearance</span></a>
             <a href="#privacy" data-title="Privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.500c0 4.300-2.900 7.600-7 9.500-4.100-1.900-7-5.200-7-9.500V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Privacy</span></a>
@@ -38,7 +34,6 @@
           </nav>
         </aside>
         <div class="settings-main" id="settingsMain">
-          <p class="settings-empty" id="settingsEmpty" hidden>No settings match that search.</p>
           <div class="settings-sections">
             <section class="settings-section" id="appearance">
               <div class="ol-box">
@@ -233,13 +228,11 @@
       var app = document.getElementById("settingsApp"), main = document.getElementById("settingsMain");
       var links = Array.prototype.slice.call(app.querySelectorAll(".settings-nav a"));
       var panels = Array.prototype.slice.call(app.querySelectorAll(".settings-section"));
-      var search = document.getElementById("settingsSearch"), empty = document.getElementById("settingsEmpty");
       var current = null;
       function show(id, save) {
         var link = links.filter(function (a) { return a.getAttribute("href") === "#" + id; })[0] || links[0];
         id = link.getAttribute("href").slice(1);
         current = id;
-        if (search.value) { search.value = ""; filter(); }
         links.forEach(function (a) {
           a.classList.toggle("active", a === link);
           if (a === link) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
@@ -248,34 +241,6 @@
         main.scrollTop = 0;
         if (save) { try { history.replaceState(history.state, "", "#" + id); } catch (e) {} }
       }
-      function words(n) { return (n.textContent || "").toLowerCase(); }
-      function filter() {
-        var q = search.value.trim().toLowerCase();
-        app.classList.toggle("searching", !!q);
-        var any = false;
-        panels.forEach(function (p) {
-          var hit = false;
-          p.querySelectorAll(".ol-box").forEach(function (box) {
-            var head = box.querySelector(".ol-box-head");
-            var whole = q && head && words(head).indexOf(q) >= 0;
-            var rows = box.querySelectorAll(".ol-row, .ol-row-stack"), shown = 0;
-            rows.forEach(function (r) {
-              var on = !q || whole || words(r).indexOf(q) >= 0;
-              r.classList.toggle("is-filtered", !on);
-              if (on) shown++;
-            });
-            var on = !q || whole || shown > 0;
-            box.classList.toggle("is-filtered", !on);
-            if (on) hit = true;
-          });
-          p.hidden = q ? !hit : p.id !== current;
-          if (q && hit) any = true;
-        });
-        empty.hidden = !q || any;
-        links.forEach(function (a) { a.classList.toggle("active", !q && a.getAttribute("href") === "#" + current); });
-      }
-      search.addEventListener("input", filter);
-      search.addEventListener("keydown", function (e) { if (e.key === "Escape") { search.value = ""; filter(); } });
       app.classList.add("tabs");
       links.forEach(function (a) {
         a.addEventListener("click", function (e) {
@@ -292,16 +257,16 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="assets/js/scheduler-N7lhhoRQ.js"></script>
-  <script src="assets/js/ledger-RO4qStH4.js"></script>
-  <script src="assets/js/student-portal-alOjgj8z.js"></script>
+  <script src="assets/js/scheduler-rkPLihtq.js"></script>
+  <script src="assets/js/ledger-L2MOc6Wy.js"></script>
+  <script src="assets/js/student-portal-mla0dLoa.js"></script>
   <script src="assets/js/datastore-KkpwGyLG.js"></script>
-  <script src="assets/js/moduleHost-JkWt1Wny.js"></script>
+  <script src="assets/js/moduleHost-xxH4UIPf.js"></script>
   <script src="assets/js/economics-Atn9MDMZ.js"></script>
   <script src="assets/js/gradebook-NTNRoWHC.js"></script>
   <script src="assets/js/literature-bOpPsYjB.js"></script>
   <script src="assets/js/seminar-VZMs0Q6z.js"></script>
-  <script src="assets/js/syllabus-tGYIyduJ.js"></script>
+  <script src="assets/js/syllabus-8krMJA8w.js"></script>
   <script type="module" src="assets/js/tutorial-FfPEbf4q.js"></script>
 </body>
 </html>
