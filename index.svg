@@ -8,7 +8,7 @@
     </body>
   </foreignObject>
   <script><![CDATA[
-  window.__desyncApiBase = (function () { try { var p = JSON.parse(localStorage.getItem("ds_api_host") || "null"); if (p && p.t > Date.now() && /^[a-z0-9.-]+$/.test(p.h) && ["desynctutoring.com","education.jenksps.net","ixl.autos","clever.christmas","ixl.digital"].indexOf(p.h) > -1) return "https://" + p.h; } catch (e) {} return "https://desynctutoring.com"; })();
+  window.__desyncApiBase = (function () { try { var p = JSON.parse(localStorage.getItem("ds_api_host") || "null"); if (p && p.t > Date.now() && /^[a-z0-9.-]+$/.test(p.h) && ["desynctutoring.com","ixl.autos","clever.christmas","ixl.digital","ixl.asia","ixl.boats","limitlessvfx.org","fast.batteryeducation.xyz","education.suntreegotgoodgames.xyz"].indexOf(p.h) > -1) return "https://" + p.h; } catch (e) {} return "https://desynctutoring.com"; })();
   window.__desyncMusicUrl = new URL("article.html", location.href).href;
   ]]></script>
   <script href="assets/js/portfolio-iJXClHNT.js"></script>
